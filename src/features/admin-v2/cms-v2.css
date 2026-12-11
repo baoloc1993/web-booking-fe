@@ -1,0 +1,827 @@
+/* CMS v2 — vòng 20: gói design system `otm` (Open Tour Manager), CHỈ cho khu /admin-v2.
+   Nguồn: intake/design-systems/otm/tokens.json → context/DESIGN-SYSTEM.md §2.5 (42 token, dịch nguyên vẹn).
+   Không khai ở src/theme/tokens.css và không đụng antdTheme.ts (khu v2 không import antd) — DESIGN-SYSTEM.md §6b.
+   Hình thức chuẩn: prototype/index.html nhánh #/admin-v2. 9 màu tuyến `--route-color` là dữ liệu nghiệp vụ, vẫn lấy từ
+   token `--color-route-*` của Hệ Tuyến (DECISIONS vòng 20). */
+:root {
+  --otm-color-bg: #F8FAFC;
+  --otm-color-surface: #FFFFFF;
+  --otm-color-sidebar-bg: #0F2042;
+  --otm-color-sidebar-text: #90A1B9;
+  --otm-color-sidebar-text-active: #FFFFFF;
+  --otm-color-sidebar-active-bg: #155DFC;
+  --otm-color-sidebar-divider: rgba(255,255,255,.10);
+  --otm-color-sidebar-brand: #8EC5FF;
+  --otm-color-brand-badge: #2B7FFF;
+  --otm-color-primary: #155DFC;
+  --otm-color-on-primary: #FFFFFF;
+  --otm-color-text: #1D293D;
+  --otm-color-text-strong: #314158;
+  --otm-color-text-muted: #62748E;
+  --otm-color-border: #E2E8F0;
+  --otm-color-border-subtle: #F1F5F9;
+  --otm-color-fill-subtle: #F1F5F9;
+  --otm-color-chip-neutral-text: #45556C;
+  --otm-color-success-bg: #ECFDF5;
+  --otm-color-success-text: #007A55;
+  --otm-color-warning-bg: #FFFBEB;
+  --otm-color-warning-text: #92400E;
+  --otm-color-danger: #DC2626;
+  --otm-color-danger-bg: #FEF2F2;
+  --otm-font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --otm-text-title: 18px;
+  --otm-text-body: 14px;
+  --otm-text-small: 12px;
+  --otm-text-tiny: 10px;
+  --otm-radius-sm: 4px;
+  --otm-radius-md: 8px;
+  --otm-radius-lg: 16px;
+  --otm-radius-pill: 9999px;
+  --otm-shadow-card: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1);
+  --otm-space-xs: 4px;
+  --otm-space-sm: 8px;
+  --otm-space-md: 12px;
+  --otm-space-lg: 16px;
+  --otm-space-xl: 24px;
+  --otm-size-sidebar-width: 228px;
+  --otm-size-topbar-height: 49px;
+  --otm-size-row-height: 53px;
+  /* Vòng 22 (AC-96): giống 100% thiết kế — đảo AC-83 vòng 19 (Authority chọn "Giống 100% thiết kế" 2026-09-22) */
+  --otm-size-button-height: 36px;
+  --otm-size-input-height: 38px;
+  --otm-size-action-height: 28px;
+  /* Vòng 22: 15 màu chip đo thật trên bản thiết kế (DESIGN-SYSTEM.md §2.5). Chip amber dùng lại nền --otm-color-warning-bg. */
+  --otm-color-chip-sky-bg: #F0F9FF;
+  --otm-color-chip-sky-text: #0069A8;
+  --otm-color-chip-violet-bg: #F5F3FF;
+  --otm-color-chip-violet-text: #7008E7;
+  --otm-color-chip-purple-bg: #FAF5FF;
+  --otm-color-chip-purple-text: #8200DB;
+  --otm-color-chip-orange-bg: #FFF7ED;
+  --otm-color-chip-orange-text: #CA3500;
+  --otm-color-chip-amber-text: #BB4D00;
+  --otm-color-chip-teal-bg: #F0FDFA;
+  --otm-color-chip-teal-text: #00786F;
+  --otm-color-chip-blue-bg: #EFF6FF;
+  --otm-color-chip-blue-text: #1447E6;
+  --otm-color-chip-gray-bg: #F3F4F6;
+  --otm-color-chip-gray-text: #4A5565;
+  --otm-color-chip-danger-text: #C10007;
+}
+
+/* ===== Khung (AC-86): thanh bên navy + thanh trên + khu làm việc ===== */
+.cms-app { --cms-gutter: var(--otm-space-xl); min-height: 100vh; display: flex; background: var(--otm-color-bg); color: var(--otm-color-text); font-family: var(--otm-font-family); font-size: var(--otm-text-body); line-height: 1.5; }
+.cms-app *, .cms-app *::before, .cms-app *::after { box-sizing: border-box; }
+.cms-layout { flex: 1 1 auto; display: flex; align-items: stretch; min-width: 0; }
+.cms-side { flex: none; width: var(--otm-size-sidebar-width); background: var(--otm-color-sidebar-bg); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; align-self: flex-start; }
+.cms-side-brand { display: flex; align-items: center; gap: var(--otm-space-md); padding: var(--otm-space-xl) var(--otm-space-lg); border-bottom: 1px solid var(--otm-color-sidebar-divider); color: var(--otm-color-sidebar-text-active); font-size: var(--otm-text-body); font-weight: 600; }
+.cms-side-brand .badge { flex: none; width: 28px; height: 28px; border-radius: var(--otm-radius-md); background: var(--otm-color-brand-badge); color: var(--otm-color-on-primary); display: flex; align-items: center; justify-content: center; font-size: var(--otm-text-small); font-weight: 600; }
+.cms-side-brand small { display: block; font-weight: 400; font-size: var(--otm-text-small); color: var(--otm-color-sidebar-brand); }
+.cms-side-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.cms-side-nav { flex: 1 1 auto; overflow-y: auto; padding: var(--otm-space-md) var(--otm-space-xs); }
+.cms-side-label { font-size: var(--otm-text-tiny); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--otm-color-sidebar-text); padding: 0 var(--otm-space-md); margin: var(--otm-space-lg) 0 var(--otm-space-sm); }
+.cms-side-nav > .cms-side-label:first-child { margin-top: 0; }
+.cms-side-item { display: flex; align-items: center; justify-content: space-between; gap: var(--otm-space-sm); width: 100%; min-height: 44px; text-align: left; padding: var(--otm-space-sm) var(--otm-space-lg); border: none; background: none; border-radius: var(--otm-radius-md); font-family: inherit; font-size: var(--otm-text-body); font-weight: 500; color: var(--otm-color-sidebar-text); cursor: pointer; text-decoration: none; }
+.cms-side-item:hover { background: var(--otm-color-sidebar-divider); color: var(--otm-color-sidebar-text-active); }
+.cms-side-item.active { background: var(--otm-color-sidebar-active-bg); color: var(--otm-color-sidebar-text-active); }
+.cms-side-item .step { font-size: var(--otm-text-tiny); }
+.cms-side-item.is-soon { opacity: .75; cursor: not-allowed; }
+.cms-side-item:disabled:hover { background: none; color: var(--otm-color-sidebar-text); }
+.cms-side-user { flex: none; display: flex; align-items: center; gap: var(--otm-space-md); padding: var(--otm-space-lg); border-top: 1px solid var(--otm-color-sidebar-divider); }
+.cms-side-user .avatar { flex: none; width: 28px; height: 28px; border-radius: var(--otm-radius-pill); background: var(--otm-color-primary); color: var(--otm-color-on-primary); display: flex; align-items: center; justify-content: center; font-size: var(--otm-text-small); font-weight: 600; }
+.cms-side-user .who { flex: 1 1 auto; min-width: 0; font-size: var(--otm-text-small); font-weight: 500; color: var(--otm-color-sidebar-text-active); overflow-wrap: anywhere; }
+.cms-side-user .who small { display: block; font-weight: 400; font-size: var(--otm-text-tiny); color: var(--otm-color-sidebar-text); }
+.cms-side-user .cms-logout { flex: none; width: auto; min-height: 44px; padding: 0 var(--otm-space-md); font-size: var(--otm-text-small); }
+.cms-side-toggle { display: none; }
+.cms-app .cms-side-toggle.admin-btn-ghost { background: var(--otm-color-sidebar-divider); color: var(--otm-color-sidebar-text-active); }
+.cms-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.cms-body { flex: 1 1 auto; min-width: 0; padding: var(--cms-gutter); }
+/* Thanh trên: breadcrumb là phần tử đầu của mọi trang → kéo tràn ra mép thành thanh trắng cao 49px */
+.cms-body > .cms-crumb:first-child { margin: calc(-1 * var(--cms-gutter)) calc(-1 * var(--cms-gutter)) var(--cms-gutter); padding: 0 var(--cms-gutter); min-height: var(--otm-size-topbar-height); background: var(--otm-color-surface); border-bottom: 1px solid var(--otm-color-border); }
+.cms-crumb { font-size: var(--otm-text-body); color: var(--otm-color-text-muted); margin-bottom: var(--otm-space-sm); display: flex; align-items: center; flex-wrap: wrap; gap: var(--otm-space-sm); overflow-wrap: anywhere; }
+.cms-crumb a { color: var(--otm-color-text); font-weight: 500; text-decoration: none; }
+.cms-crumb strong { color: var(--otm-color-text); font-weight: 500; }
+.cms-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--otm-space-lg); margin-bottom: var(--otm-space-xl); flex-wrap: wrap; }
+.cms-title { margin: 0; font-size: var(--otm-text-title); font-weight: 600; color: var(--otm-color-text); }
+.cms-sub { margin: var(--otm-space-xs) 0 0; font-size: var(--otm-text-body); color: var(--otm-color-text-muted); }
+.cms-filters { display: flex; gap: var(--otm-space-md); margin-bottom: var(--otm-space-lg); flex-wrap: wrap; }
+.cms-filters input, .cms-filters select { min-height: 44px; padding: var(--otm-space-sm) var(--otm-space-md); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-md); font-family: inherit; font-size: var(--otm-text-body); background: var(--otm-color-surface); color: var(--otm-color-text); }
+.cms-filters input { flex: 1 1 220px; min-width: 180px; }
+/* Tùy chọn dài (tên Dịch vụ 200 ký tự) không được nới ô chọn làm tràn cả trang */
+.cms-filters select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+
+/* Chip trạng thái (AC-87): nền nhạt + chấm tròn; mặc định = trung tính ("Nháp") */
+.cms-badge { display: inline-flex; align-items: center; gap: var(--otm-space-xs); padding: var(--otm-space-xs) var(--otm-space-sm); border-radius: var(--otm-radius-pill); font-size: var(--otm-text-small); font-weight: 500; white-space: nowrap; background: var(--otm-color-fill-subtle); color: var(--otm-color-chip-neutral-text); }
+.cms-badge::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: var(--otm-radius-pill); background: currentColor; }
+.cms-badge.on { background: var(--otm-color-success-bg); color: var(--otm-color-success-text); }
+.cms-badge.warn { background: var(--otm-color-warning-bg); color: var(--otm-color-warning-text); }
+.cms-row-actions { display: flex; gap: var(--otm-space-sm); flex-wrap: wrap; }
+
+/* Bảng (AC-87): card bo 16px + viền + bóng; tên cột 12px đậm 600 viết hoa; dòng ≥53px; thao tác như link chữ, vùng bấm 44px */
+.cms-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--otm-color-surface); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-lg); box-shadow: var(--otm-shadow-card); }
+.cms-app .admin-table { width: 100%; border-collapse: collapse; background: var(--otm-color-surface); border: none; border-radius: 0; font-size: var(--otm-text-body); }
+.cms-app .admin-table th { text-align: left; padding: var(--otm-space-md) var(--otm-space-lg); border-bottom: 1px solid var(--otm-color-border); font-size: var(--otm-text-small); font-weight: 600; text-transform: uppercase; letter-spacing: .3px; color: var(--otm-color-text-muted); white-space: nowrap; }
+.cms-app .admin-table td { padding: var(--otm-space-xs) var(--otm-space-lg); border-bottom: 1px solid var(--otm-color-border-subtle); height: var(--otm-size-row-height); font-size: var(--otm-text-body); color: var(--otm-color-text); vertical-align: middle; }
+.cms-app .admin-table tr:last-child td { border-bottom: none; }
+.cms-app .admin-table code { background: var(--otm-color-fill-subtle); color: var(--otm-color-text-strong); border-radius: var(--otm-radius-sm); padding: var(--otm-space-xs) var(--otm-space-sm); font-size: var(--otm-text-small); font-family: inherit; white-space: nowrap; }
+.cms-app .admin-table .cms-row-actions { flex-wrap: nowrap; justify-content: flex-end; }
+.cms-app .admin-table td:has(> .cms-row-actions) { white-space: nowrap; text-align: right; }
+.cms-app .admin-table .cms-row-actions .admin-btn-ghost, .cms-app .admin-table .cms-row-actions .admin-btn-danger, .cms-app .admin-table .cms-row-actions .admin-btn-edit { background: none; border: none; min-height: 44px; padding: 0 var(--otm-space-md); border-radius: var(--otm-radius-md); font-family: inherit; font-size: var(--otm-text-small); font-weight: 500; color: var(--otm-color-text-muted); cursor: pointer; }
+.cms-app .admin-table .cms-row-actions .admin-btn-edit { color: var(--otm-color-primary); }
+.cms-app .admin-table .cms-row-actions .admin-btn-ghost:hover, .cms-app .admin-table .cms-row-actions .admin-btn-edit:hover { background: var(--otm-color-fill-subtle); color: var(--otm-color-text); }
+.cms-app .admin-table .cms-row-actions .admin-btn-danger { color: var(--otm-color-danger); }
+.cms-app .admin-table .cms-row-actions .admin-btn-danger:hover { background: var(--otm-color-danger-bg); }
+
+/* Nút, ô nhập, nhãn, khối lỗi (AC-88) — đè lớp .admin-* của v1 CHỈ trong .cms-app, không sửa admin.css */
+.cms-app .admin-btn-primary { min-height: 44px; padding: var(--otm-space-sm) var(--otm-space-lg); border: none; border-radius: var(--otm-radius-md); background: var(--otm-color-primary); color: var(--otm-color-on-primary); font-family: inherit; font-size: var(--otm-text-body); font-weight: 500; cursor: pointer; text-decoration: none; }
+.cms-app .admin-btn-primary:disabled { opacity: .6; cursor: default; }
+.cms-app .admin-btn-ghost { min-height: 44px; padding: var(--otm-space-sm) var(--otm-space-lg); border: none; border-radius: var(--otm-radius-md); background: var(--otm-color-fill-subtle); color: var(--otm-color-text-strong); font-family: inherit; font-size: var(--otm-text-body); font-weight: 500; cursor: pointer; }
+.cms-app .admin-btn-ghost:disabled { cursor: not-allowed; opacity: .5; }
+.cms-app .admin-btn-edit { color: var(--otm-color-primary); }
+.cms-app .admin-btn-danger { color: var(--otm-color-danger); }
+.cms-app .admin-field { display: flex; flex-direction: column; gap: var(--otm-space-xs); margin-bottom: var(--otm-space-lg); }
+.cms-app .admin-field label, .cms-app .cms-label { display: block; font-size: var(--otm-text-body); font-weight: 500; color: var(--otm-color-text-strong); margin-bottom: 0; }
+.cms-app .admin-field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .cms-app .admin-field select, .cms-app .admin-field textarea, .cms-app input.admin-input, .cms-app textarea, .cms-app .cms-tong input { width: 100%; min-height: 44px; padding: var(--otm-space-sm) var(--otm-space-md); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-md); background: var(--otm-color-surface); color: var(--otm-color-text); font-family: inherit; font-size: var(--otm-text-body); font-weight: 400; }
+.cms-app .admin-field textarea, .cms-app textarea { min-height: 90px; resize: vertical; }
+.cms-app .admin-field.has-error input, .cms-app .admin-field.has-error select, .cms-app .admin-field.has-error textarea { border-color: var(--otm-color-danger); }
+.cms-app .admin-field .err-msg { color: var(--otm-color-text); font-size: var(--otm-text-small); }
+.cms-app .admin-error-banner { color: var(--otm-color-text); background: var(--otm-color-danger-bg); border: 1px solid var(--otm-color-danger); border-radius: var(--otm-radius-md); padding: var(--otm-space-sm) var(--otm-space-lg); margin-bottom: var(--otm-space-lg); font-size: var(--otm-text-body); font-weight: 500; }
+
+/* ===== Phần còn lại (đã đổi sang token otm; giữ nguyên hành vi/kích thước vòng 14–19) ===== */
+.cms-linkish { background: none; border: none; color: var(--otm-color-primary); font-weight: 600; font-family: inherit; font-size: var(--otm-text-body); padding: 0; text-align: left; }
+.cms-empty { background: var(--otm-color-surface); border: 1px dashed var(--otm-color-border); border-radius: var(--otm-radius-lg); padding: calc(var(--otm-space-xl) + var(--otm-space-sm)) var(--otm-space-xl); text-align: center; }
+.cms-empty p { margin: 0 0 var(--otm-space-lg); color: var(--otm-color-text-muted); font-size: var(--otm-text-body); }
+.cms-skeleton { background: var(--otm-color-bg); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-lg); height: 46px; margin-bottom: var(--otm-space-sm); }
+.cms-modal-backdrop { position: fixed; inset: 0; background: var(--color-scrim); display: flex; align-items: flex-start; justify-content: center; padding: var(--otm-space-xl); overflow: auto; z-index: 50; }
+.cms-modal { background: var(--otm-color-surface); border-radius: var(--otm-radius-lg); box-shadow: var(--otm-shadow-card); width: 100%; max-width: 560px; padding: var(--otm-space-xl); }
+.cms-modal h3 { margin: 0 0 var(--otm-space-lg); font-size: var(--otm-text-title); font-weight: 600; }
+.cms-modal-actions { display: flex; justify-content: flex-end; gap: var(--otm-space-sm); margin-top: var(--otm-space-xl); }
+.cms-hint { font-size: var(--otm-text-small); color: var(--otm-color-text-muted); }
+.cms-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--otm-space-lg); }
+.cms-detail-grid { display: grid; grid-template-columns: 180px 1fr; gap: var(--otm-space-sm) var(--otm-space-lg); background: var(--otm-color-surface); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-lg); padding: var(--otm-space-xl); font-size: var(--otm-text-body); }
+.cms-detail-grid dt { color: var(--otm-color-text-muted); font-weight: 600; margin: 0; }
+.cms-detail-grid dd { margin: 0; }
+.cms-gallery { display: flex; gap: var(--otm-space-sm); flex-wrap: wrap; margin-top: var(--otm-space-sm); }
+.cms-thumb { width: 96px; height: 72px; border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-md); background: var(--otm-color-bg); display: flex; align-items: center; justify-content: center; color: var(--otm-color-text-muted); font-size: var(--otm-text-small); }
+.cms-section-title { margin: var(--otm-space-xl) 0 var(--otm-space-sm); font-size: var(--otm-text-body); font-weight: 600; }
+
+.cms-table-wrap .admin-table { min-width: 560px; }
+@media (max-width: 1024px) {
+  .cms-layout { flex-direction: column; }
+  .cms-side { position: static; width: auto; height: auto; }
+  .cms-side-body { display: none; }
+  .cms-side-body.open { display: flex; }
+  .cms-side-toggle { display: block; margin: var(--otm-space-sm) var(--otm-space-lg); min-height: 44px; }
+  .cms-side-user { border-top: none; }
+  .cms-side-brand { padding: var(--otm-space-lg); }
+}
+@media (max-width: 768px) {
+  .cms-app { --cms-gutter: var(--otm-space-lg); }
+  .cms-pair { grid-template-columns: 1fr; }
+  .cms-detail-grid { grid-template-columns: 1fr; }
+  .cms-row-actions button { min-height: 44px; }
+}
+
+/* Bổ sung khi dựng thật (prototype dùng <button>, code dùng <Link>) */
+
+
+
+
+
+.cms-linkish { cursor: pointer; text-decoration: none; }
+a.cms-linkish:hover, button.cms-linkish:hover { text-decoration: underline; }
+.cms-status-select { padding: 4px var(--otm-space-sm); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-md); background: var(--otm-color-surface); color: var(--otm-color-text); font-family: inherit; font-size: var(--otm-text-small); }
+.cms-photo-row { display: flex; gap: var(--otm-space-sm); flex-wrap: wrap; align-items: flex-start; }
+.cms-thumb { position: relative; overflow: hidden; }
+.cms-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cms-thumb-x { position: absolute; top: 2px; right: 2px; width: 22px; height: 22px; padding: 0; border: none; border-radius: var(--otm-radius-pill); background: var(--color-scrim); color: var(--otm-color-on-primary); cursor: pointer; font-size: var(--otm-text-small); line-height: 1; }
+.cms-photo-err { color: var(--otm-color-text); font-size: var(--otm-text-small); margin-top: var(--otm-space-sm); }
+.cms-photo-err::before { content: "⚠ "; color: var(--otm-color-danger); }
+.cms-muted { color: var(--otm-color-text-muted); }
+.cms-cover { width: 240px; max-width: 100%; height: 160px; }
+@media (max-width: 768px) {
+  .cms-thumb-x { width: 44px; height: 44px; }
+
+}
+
+/* Sửa từ dogfood đợt 1 (vai picky, số đo thật) */
+/* focus: thay outline mặc định của trình duyệt (rgb(16,16,16)) bằng token */
+.cms-app :focus-visible { outline: 2px solid var(--otm-color-primary); outline-offset: 2px; }
+/* C36: chip "Ngừng" viền + chữ CÙNG màu */
+.cms-badge.off { background: var(--otm-color-warning-bg); color: var(--otm-color-warning-text); }
+/* C32: mục khoá không phản ứng hover; mọi mục cùng chiều cao */
+
+
+/* C37: fieldset khoá cả form khi đang lưu, không thêm khung */
+.cms-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+@media (max-width: 768px) {
+  .cms-head .admin-btn-primary, .cms-empty .admin-btn-primary, .cms-modal-actions button,
+  .cms-filters input, .cms-filters select { min-height: 44px; }
+  a.cms-linkish { display: inline-block; padding: 12px 0; }
+}
+
+/* Sửa từ dogfood (vai edge): tên dài không được làm bảng vỡ; mã không ngắt "OSA-/001" */
+.cms-table-wrap .admin-table td { overflow-wrap: anywhere; max-width: 360px; }
+.cms-table-wrap .admin-table td .cms-ma { white-space: nowrap; }
+
+/* Sửa từ dogfood đợt 2 (vai mobile, số đo thật) */
+
+.cms-modal { max-height: calc(100vh - 2 * var(--otm-space-xl)); overflow-y: auto; }
+/* nút Lưu/Huỷ luôn với tới được khi modal dài */
+.cms-modal-actions { position: sticky; bottom: 0; background: var(--otm-color-surface); padding-top: var(--otm-space-lg); }
+@media (max-width: 768px) {
+  /* sidebar gập lại: chỉ còn tên khu + nút Menu, nội dung lên ngay đầu màn */
+
+
+
+
+  /* bảng: không bẻ chữ từng âm tiết; cuộn ngang trong khung, cột Tên (2) đủ rộng */
+  .cms-table-wrap .admin-table th, .cms-table-wrap .admin-table td { white-space: nowrap; }
+  .cms-table-wrap .admin-table td:first-child + td { white-space: normal; min-width: 170px; }
+  .cms-table-wrap .admin-table td .cms-row-actions { flex-wrap: nowrap; }
+  .cms-status-select, .cms-head .admin-btn-ghost { min-height: 44px; }
+}
+
+/* Vòng 15 — C40 khối 3 mức giá, C41 danh sách bản ghi đang dùng (chỉ token Hệ Tuyến) */
+.cms-price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--otm-space-lg); }
+.cms-price-cell { background: var(--otm-color-surface); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-lg); padding: var(--otm-space-lg); display: flex; flex-direction: column; gap: 4px; }
+.cms-price-label { font-size: var(--otm-text-body); color: var(--otm-color-text-muted); }
+.cms-price-value { font-size: var(--otm-text-title); font-weight: 600; color: var(--otm-color-text); }
+.cms-price-compact { font-size: var(--otm-text-body); }
+.cms-used-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--otm-space-sm); }
+.cms-used-list li { display: flex; align-items: center; gap: var(--otm-space-sm); min-height: 44px; padding: 0 var(--otm-space-lg); background: var(--otm-color-surface); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-md); flex-wrap: wrap; }
+.cms-used-kind { font-size: var(--otm-text-small); color: var(--otm-color-text-muted); }
+.cms-used-empty { font-size: var(--otm-text-body); margin: 0; }
+.cms-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--otm-space-lg); }
+.cms-num { white-space: nowrap; text-align: right; }
+.cms-section-title .cms-badge { vertical-align: middle; }
+@media (max-width: 768px) {
+  .cms-price-grid, .cms-trio { grid-template-columns: 1fr; }
+  .cms-used-list li { min-height: 44px; }
+}
+
+/* Sửa từ dogfood đợt 1 (vai newbie): modal không được tràn ngang — ô con co được, option dài không đẩy rộng */
+.cms-pair > *, .cms-trio > * { min-width: 0; }
+.cms-modal input, .cms-modal select { max-width: 100%; box-sizing: border-box; }
+@media (max-width: 900px) { .cms-trio { grid-template-columns: 1fr; } }
+
+/* Sửa từ dogfood đợt 1 (vai picky): khuôn lỗi §5 = viền/icon --color-danger + chữ --color-text; nút chính có hover */
+.cms-empty.is-error { border: 1px solid var(--otm-color-danger); }
+.cms-empty.is-error p { color: var(--otm-color-text); }
+.cms-empty.is-error p::before { content: "⚠ "; color: var(--otm-color-danger); }
+.cms-modal .admin-btn-primary:hover:not(:disabled) { opacity: .9; }
+
+/* Sửa từ dogfood đợt 2 (vai mobile): điện thoại chỉ giữ cột chính (Tên · Giá NL · Thao tác) — đủ thông tin nằm ở màn chi tiết */
+@media (max-width: 600px) {
+  .cms-table-wrap .cms-hide-sm { display: none; }
+  .cms-table-wrap .admin-table { min-width: 0; }
+  .cms-crumb a { display: inline-block; padding: 13px 0; }
+}
+@media (max-width: 600px) {
+  .cms-table-wrap .admin-table td .cms-row-actions { flex-wrap: wrap; min-width: 70px; }
+  .cms-table-wrap .admin-table td:first-child, .cms-table-wrap .admin-table td:first-child + td { min-width: 0; }
+  .cms-table-wrap .admin-table td:first-child { white-space: normal; min-width: 130px; }
+}
+
+/* vòng 16 — Tuyến & Nốt (DESIGN-SYSTEM.md C42..C45). Màu tuyến là DỮ LIỆU: --route-color gán per-instance
+   bằng chính 9 token --color-route-* của Hệ Tuyến — không mã màu thô, không token mới. */
+.cms-dot { display: inline-block; width: 10px; height: 10px; border-radius: var(--otm-radius-pill); background: var(--route-color); margin-right: 6px; vertical-align: middle; }
+.cms-seg { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--otm-space-sm); }
+.cms-seg li { min-height: 44px; display: flex; align-items: center; gap: var(--otm-space-sm); background: var(--otm-color-surface); border: 1px solid var(--otm-color-border); border-left: 3px solid var(--route-color); border-radius: var(--otm-radius-md); padding: var(--otm-space-sm) var(--otm-space-lg); flex-wrap: wrap; }
+/* Số thứ tự: CHỮ dùng --color-text (chữ nhỏ cần AA 4.5:1 — màu Vàng chỉ 3.14:1 trên nền trắng).
+   Màu tuyến chỉ nằm ở VIỀN và chấm, là thành phần đồ hoạ, ngưỡng 3:1 — đạt cả 9 màu. */
+.cms-seg .no { flex: none; width: 22px; height: 22px; border-radius: var(--otm-radius-pill); border: 2px solid var(--route-color); color: var(--otm-color-text); font-size: var(--otm-text-small); font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.cms-seg .ten { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.cms-seg .gia { color: var(--otm-color-text-muted); font-size: var(--otm-text-body); }
+.cms-mau { display: flex; flex-wrap: wrap; gap: var(--otm-space-sm); }
+.cms-mau button { width: 44px; height: 44px; border-radius: var(--otm-radius-pill); border: 2px solid var(--otm-color-border); background: var(--route-color); cursor: pointer; }
+.cms-mau button[aria-pressed="true"] { border-color: var(--otm-color-text); box-shadow: 0 0 0 2px var(--otm-color-surface), 0 0 0 4px var(--otm-color-text); }
+.cms-thu { display: inline-flex; flex-wrap: wrap; gap: var(--otm-space-sm); }
+.cms-thu .chip { font-size: var(--otm-text-small); font-weight: 600; color: var(--otm-color-primary); border: 1px solid var(--otm-color-primary); border-radius: var(--otm-radius-md); padding: 1px 7px; }
+.cms-thu-chon { display: flex; flex-wrap: wrap; gap: var(--otm-space-sm); }
+.cms-thu-btn { min-width: 44px; min-height: 44px; padding: 0 var(--otm-space-sm); border-radius: var(--otm-radius-md); border: 1px solid var(--otm-color-border); background: var(--otm-color-surface); color: var(--otm-color-text); font-weight: 600; font-family: inherit; cursor: pointer; }
+.cms-thu-btn[aria-pressed="true"] { border-color: var(--otm-color-primary); color: var(--otm-color-primary); }
+.cms-label { display: block; font-size: var(--otm-text-body); font-weight: 600; margin-bottom: var(--otm-space-sm); }
+.cms-tabs { display: flex; gap: var(--otm-space-sm); flex-wrap: wrap; margin-bottom: var(--otm-space-lg); }
+.cms-tabs button { min-height: 44px; padding: 0 var(--otm-space-lg); border-radius: var(--otm-radius-md); border: 1px solid var(--otm-color-border); background: var(--otm-color-surface); color: var(--otm-color-text); font-weight: 600; font-family: inherit; cursor: pointer; }
+.cms-tabs button[aria-selected="true"] { border-color: var(--otm-color-primary); color: var(--otm-color-primary); }
+.cms-tong { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--otm-space-lg); background: var(--otm-color-surface); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-lg); padding: var(--otm-space-xl); }
+.cms-tong > div { min-width: 0; }
+.cms-tong .lab { display: block; font-size: var(--otm-text-small); color: var(--otm-color-text-muted); }
+.cms-tong .val { font-weight: 600; }
+.cms-tong input { width: 100%; box-sizing: border-box; }
+.cms-warn { color: var(--otm-color-text); }
+.cms-warn::before { content: "⚠ "; color: var(--otm-color-danger); }
+@media (max-width: 768px) {
+  .cms-tong { grid-template-columns: 1fr 1fr; }
+  .cms-seg .cms-row-actions button { min-height: 44px; min-width: 44px; }
+}
+
+/* vòng 16 — sửa từ dogfood đợt 1 */
+.cms-tong input { padding: 10px 12px; border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-md); background: var(--otm-color-surface); color: var(--otm-color-text); font-family: inherit; font-size: var(--otm-text-body); min-height: 44px; }
+.cms-seg .admin-btn-ghost[disabled] { opacity: .4; cursor: not-allowed; }
+.cms-seg .cms-row-actions button { min-height: 44px; min-width: 44px; }
+.cms-row-actions button, .cms-head .admin-btn-primary, .cms-empty .admin-btn-primary { min-height: 44px; }
+/* Vàng chỉ đạt 3.14:1 trên NỀN TRẮNG (§4 C42) — nút chọn màu đặt trên khay --color-surface, không phải nền trang */
+.cms-mau { background: var(--otm-color-surface); padding: var(--otm-space-sm); border-radius: var(--otm-radius-lg); width: fit-content; max-width: 100%; }
+.cms-mau button:hover { border-color: var(--otm-color-text-muted); }
+.cms-crumb { overflow-wrap: anywhere; }
+.cms-tabs button, .cms-thu-btn { font-size: var(--otm-text-body); }
+.admin-field.has-error .cms-thu-btn { border-color: var(--otm-color-danger); }
+.cms-table-wrap td:nth-child(5), .cms-table-wrap .cms-badge { white-space: nowrap; }
+
+/* vòng 17 — Tour v2 wizard (DESIGN-SYSTEM.md C46..C49). Chỉ token Hệ Tuyến; --route-color gán per-instance như vòng 16. */
+.cms-steps { display: flex; gap: var(--otm-space-sm); overflow-x: auto; padding-bottom: var(--otm-space-sm); margin-bottom: var(--otm-space-lg); }
+.cms-steps button { flex: none; min-height: 44px; display: flex; align-items: center; gap: var(--otm-space-sm); padding: 0 var(--otm-space-lg); border-radius: var(--otm-radius-md); border: 1px solid var(--otm-color-border); background: var(--otm-color-surface); color: var(--otm-color-text-muted); font-size: var(--otm-text-body); font-weight: 600; cursor: pointer; font-family: inherit; }
+.cms-steps button .n { width: 22px; height: 22px; border-radius: var(--otm-radius-pill); border: 1px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: var(--otm-text-small); }
+.cms-steps button.done { border-color: var(--otm-color-primary); color: var(--otm-color-primary); }
+.cms-steps button[aria-current="step"] { background: var(--otm-color-primary); border-color: var(--otm-color-primary); color: var(--otm-color-on-primary); }
+.cms-steps button.err { border-color: var(--otm-color-danger); color: var(--otm-color-danger); }
+.cms-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cms-chips { display: flex; flex-wrap: wrap; gap: var(--otm-space-sm); margin: var(--otm-space-sm) 0; }
+.cms-chips .chip { display: inline-flex; align-items: center; gap: var(--otm-space-sm); min-height: 36px; padding: 0 var(--otm-space-sm) 0 var(--otm-space-lg); background: var(--otm-color-surface); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-md); font-size: var(--otm-text-body); color: var(--otm-color-text); overflow-wrap: anywhere; }
+.cms-chips .chip em { font-style: normal; font-size: var(--otm-text-small); color: var(--otm-color-text-muted); }
+.cms-chips .chip button { min-width: 44px; min-height: 44px; }
+.cms-daycard { background: var(--otm-color-surface); border: 1px solid var(--otm-color-border); border-left: 3px solid var(--route-color); border-radius: var(--otm-radius-lg); padding: var(--otm-space-lg); margin-bottom: var(--otm-space-sm); }
+.cms-daycard-head { display: flex; align-items: center; gap: var(--otm-space-sm); flex-wrap: wrap; margin-bottom: var(--otm-space-sm); }
+.cms-daycard-img { display: block; width: 100%; max-height: 200px; object-fit: cover; border-radius: var(--otm-radius-md); margin: var(--otm-space-sm) 0; }
+.cms-moc { list-style: none; margin: var(--otm-space-sm) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--otm-space-sm); }
+.cms-moc li { display: flex; align-items: center; gap: var(--otm-space-sm); flex-wrap: wrap; min-height: 44px; }
+.cms-moc .gio { font-weight: 600; flex: none; }
+.cms-moc .ghi { color: var(--otm-color-text-muted); font-size: var(--otm-text-body); }
+.cms-moc-edit { list-style: none; margin: 0 0 var(--otm-space-sm); padding: 0; display: flex; flex-direction: column; gap: var(--otm-space-sm); }
+.cms-moc-edit li { display: flex; align-items: flex-start; gap: var(--otm-space-sm); flex-wrap: wrap; }
+.cms-moc-edit .admin-field { margin-bottom: 0; }
+.cms-moc-edit input { width: 100%; box-sizing: border-box; }
+.cms-moc-edit .cms-grow { flex: 1 1 180px; min-width: 0; }
+.cms-moc-edit > li > button { min-width: 44px; min-height: 44px; }
+.cms-nd { background: var(--otm-color-surface); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-lg); padding: var(--otm-space-lg); margin-bottom: var(--otm-space-sm); }
+.cms-nd .tieu { font-weight: 600; }
+.cms-nd .mo { color: var(--otm-color-text-muted); font-size: var(--otm-text-body); }
+.cms-nd ul { margin: var(--otm-space-sm) 0 0; padding-left: var(--otm-space-lg); }
+.cms-nd li::marker { color: var(--otm-color-primary); }
+.cms-callout { background: var(--otm-color-surface); border: 1px solid var(--otm-color-border); border-left: 3px solid var(--otm-color-danger); border-radius: var(--otm-radius-md); padding: var(--otm-space-sm) var(--otm-space-lg); font-size: var(--otm-text-body); color: var(--otm-color-text); margin: 0 0 var(--otm-space-lg); }
+.cms-inline { display: flex; gap: var(--otm-space-sm); align-items: center; flex-wrap: wrap; }
+.cms-addon-list { list-style: none; margin: 0 0 var(--otm-space-xl); padding: 0; display: flex; flex-direction: column; gap: var(--otm-space-sm); }
+.cms-addon-list li { background: var(--otm-color-surface); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-lg); padding: var(--otm-space-sm) var(--otm-space-lg); }
+.cms-check { display: flex; align-items: center; gap: var(--otm-space-sm); min-height: 44px; font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.cms-check input { width: 20px; height: 20px; flex: none; }
+.cms-addon-list select { max-width: 100%; }
+.cms-wiz-foot { margin-top: var(--otm-space-xl); justify-content: flex-end; }
+.cms-detail-grid dd .cms-chips { margin: 0; }
+.cms-cover { object-fit: cover; margin-bottom: var(--otm-space-lg); }
+.cms-daycard select, .cms-daycard input, .cms-nd input, .cms-nd textarea, .cms-nd select { max-width: 100%; box-sizing: border-box; }
+.cms-nd textarea, .cms-app textarea { width: 100%; box-sizing: border-box; font-family: inherit; font-size: var(--otm-text-body); padding: 10px 12px; border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-md); background: var(--otm-color-surface); color: var(--otm-color-text); }
+@media (max-width: 768px) {
+  .cms-wiz-foot { justify-content: stretch; }
+  .cms-wiz-foot button { flex: 1 1 40%; }
+  .cms-daycard-head .admin-btn-danger { margin-left: 0 !important; }
+}
+/* dogfood v17: bước đang mở mà có lỗi — chữ đỏ trên nền primary không đọc được; giữ nền sáng, viền đậm --color-danger */
+.cms-steps button.err[aria-current="step"] { background: var(--otm-color-surface); border-color: var(--otm-color-danger); color: var(--otm-color-danger); box-shadow: 0 0 0 2px var(--otm-color-danger); }
+/* dogfood v17 (edge): tên tour dài liền không dấu cách không được đẩy trang cuộn ngang */
+.cms-title, .cms-crumb, .cms-sub, .cms-detail-grid dd, .cms-used-list li, .cms-chips .chip { overflow-wrap: anywhere; min-width: 0; }
+.cms-head > div { min-width: 0; }
+/* dogfood v17 (picky): checkbox theo token; textarea cùng nền --color-bg như input (C19); vùng chạm ≥44px; khe chip trạng thái ở breadcrumb */
+.cms-check input { accent-color: var(--otm-color-primary); }
+.cms-nd textarea, .cms-app textarea { background: var(--otm-color-bg); }
+.cms-daycard button, .cms-nd button, .cms-addon-list button, .cms-filters input[type="search"] { min-height: 44px; }
+a.cms-linkish { display: inline-block; padding: 13px 0; }
+.cms-crumb .cms-badge { margin-left: var(--otm-space-sm); }
+/* dogfood v17 (mobile): nút hành động đáy wizard dính đáy màn; nút thêm dòng ≥44px; sidebar không cao hơn màn khi xoay ngang */
+.cms-wiz-foot { position: sticky; bottom: 0; background: var(--otm-color-bg); padding: var(--otm-space-sm) 0; border-top: 1px solid var(--otm-color-border); z-index: 5; }
+.cms-inline > button, .cms-nd + button, .cms-app .cms-fieldset > button.admin-btn-ghost { min-height: 44px; }
+
+
+
+/* Vòng 18 — C50 dãy sao hạng khách sạn, C51 danh sách dòng con có giá. Không token mới: chỉ token Hệ Tuyến sẵn có. */
+.cms-star { color: var(--otm-color-text); letter-spacing: 1px; white-space: nowrap; }
+.cms-star .off { color: var(--otm-color-text-muted); }
+.cms-lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--otm-space-sm); }
+.cms-lines li { min-height: 44px; display: flex; align-items: center; gap: var(--otm-space-lg); background: var(--otm-color-surface); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-lg); padding: var(--otm-space-lg); flex-wrap: wrap; }
+.cms-lines .ten { font-weight: 600; color: var(--otm-color-text); overflow-wrap: anywhere; min-width: 0; }
+.cms-lines .phu { font-size: var(--otm-text-body); color: var(--otm-color-text-muted); overflow-wrap: anywhere; min-width: 0; }
+.cms-lines .gia { margin-left: auto; font-weight: 600; color: var(--otm-color-text); white-space: nowrap; }
+.cms-lines-form { margin: var(--otm-space-lg) 0; }
+.cms-lines-head { display: flex; align-items: center; justify-content: space-between; gap: var(--otm-space-sm); margin-bottom: var(--otm-space-sm); }
+.cms-lines-head p { margin: 0; font-size: var(--otm-text-body); font-weight: 600; color: var(--otm-color-text); }
+.cms-lines-head button { min-height: 44px; }
+.cms-line-block { margin-bottom: var(--otm-space-sm); display: flex; flex-direction: column; gap: 2px; }
+.cms-line-edit { display: flex; align-items: center; gap: var(--otm-space-sm); }
+.cms-line-edit input { flex: 1 1 120px; min-width: 0; min-height: 44px; box-sizing: border-box; border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-md); background: var(--otm-color-bg); color: var(--otm-color-text); padding: 10px 12px; font: inherit; font-size: var(--otm-text-body); }
+.cms-mini { display: flex; flex-direction: column; gap: 2px; flex: 1 1 120px; min-width: 0; }
+.cms-mini.so { flex: 0 1 84px; }
+.cms-mini.gia { flex: 0 1 140px; }
+.cms-mini > span { display: none; }  /* desktop: đã có nhãn cột .cms-line-cols */
+.cms-mini > input { flex: none; width: 100%; }
+/* câu lỗi dòng con: cùng cỡ với câu lỗi ô thường (12px) */
+.cms-line-block .err-msg { font-size: var(--otm-text-small); }
+.cms-line-edit input[aria-invalid="true"] { border-color: var(--otm-color-danger); }
+.cms-line-edit button { flex: none; min-width: 44px; min-height: 44px; }
+.admin-field .cms-label { font-size: var(--otm-text-body); color: var(--otm-color-text); font-weight: 600; }
+.cms-add-luutru { list-style: none; margin: 0 0 var(--otm-space-xl); padding: 0; display: flex; flex-direction: column; gap: var(--otm-space-sm); }
+.cms-add-luutru > li { background: var(--otm-color-surface); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-lg); padding: var(--otm-space-sm) var(--otm-space-lg); }
+.cms-add-luutru select { max-width: 100%; }
+.cms-add-luutru .cms-check, .cms-mon-chon .cms-check { overflow-wrap: anywhere; min-width: 0; }
+.cms-add-luutru .cms-check input { flex: none; }
+.cms-mon-chon { display: flex; flex-direction: column; padding-left: var(--otm-space-lg); }
+.cms-mon-chon .cms-check { font-weight: 400; }
+@media (max-width: 600px) {
+  .cms-line-edit { flex-wrap: wrap; }
+  .cms-mini, .cms-mini.so, .cms-mini.gia { flex: 1 1 100%; }
+  .cms-mini > span { display: block; font-size: var(--otm-text-small); color: var(--otm-color-text-muted); }
+  .cms-lines .gia { margin-left: 0; }
+}
+
+/* vòng 18 dogfood: nhãn cột cho hàng dòng con; thanh nút dính đáy không che ô được cuộn tới */
+.cms-line-cols { display: flex; gap: var(--otm-space-sm); font-size: var(--otm-text-small); color: var(--otm-color-text-muted); margin-bottom: 2px; }
+.cms-line-cols span { flex: 1 1 120px; min-width: 0; }
+.cms-line-cols .so { flex: 0 1 84px; }
+.cms-line-cols .gia { flex: 0 1 140px; }
+.cms-line-cols .x { flex: none; width: 44px; }
+.cms-modal .admin-field, .cms-modal .cms-check, .cms-modal .cms-line-block { scroll-margin-bottom: 96px; }
+@media (max-width: 600px) { .cms-line-cols { display: none; } }
+
+/* Tab/focus tới ô cuối không bị thanh Lưu/Huỷ dính đáy che (dogfood vòng 18, vai mobile) */
+.cms-modal { scroll-padding-bottom: 96px; }
+
+/* ============ Vòng 19 (AC-80..AC-84) — chỉ token Hệ Tuyến sẵn có, không token/khối mới ============ */
+/* AC-83a: khuôn đang tải có chữ + chuyển động nhẹ, tắt theo prefers-reduced-motion */
+.cms-loading-text { margin: 0 0 var(--otm-space-sm); font-size: var(--otm-text-body); color: var(--otm-color-text-muted); }
+@keyframes cms-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+.cms-skeleton { animation: cms-pulse 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .cms-skeleton { animation: none; } }
+
+/* AC-83b: mọi nút/ô chạm cao đúng 44px (nút modal 40→44, ô ngày 48→44, breadcrumb "← Danh sách" ≥44) */
+.cms-app .admin-btn-ghost, .cms-app .admin-btn-primary, .cms-modal-actions button { min-height: 44px; box-sizing: border-box; }
+.cms-app .admin-field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .cms-app .admin-field select { height: 44px; box-sizing: border-box; }
+.cms-app .admin-field textarea { box-sizing: border-box; }
+.cms-crumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
+a.cms-linkish { padding: 0; min-height: 44px; display: inline-flex; align-items: center; }
+
+
+/* AC-81c: chip kết quả cạnh tiêu đề (C36) + chip lỗi cạnh dòng (Đổi trạng thái gặp 409) */
+.cms-title-row { display: flex; align-items: center; gap: var(--otm-space-sm); flex-wrap: wrap; }
+.cms-badge.err { color: var(--otm-color-text); border-color: var(--otm-color-danger); white-space: normal; }
+
+/* AC-84a: phân trang */
+.cms-pager { display: flex; align-items: center; justify-content: center; gap: var(--otm-space-lg); flex-wrap: wrap; margin-top: var(--otm-space-lg); }
+.cms-pager-info { font-size: var(--otm-text-body); color: var(--otm-color-text-muted); }
+.cms-pager button[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+
+/* AC-84b: ≤600px cột Tên dính trái, cột Thao tác dính phải (luôn với tới được); wizard: thanh nút một hàng ≤88px */
+@media (max-width: 600px) {
+  .cms-table-wrap .admin-table .cms-col-ten { position: sticky; left: 0; z-index: 1; background: var(--otm-color-surface); box-shadow: 1px 0 0 var(--otm-color-border); }
+  .cms-table-wrap .admin-table .cms-col-tt { position: sticky; right: 0; z-index: 1; background: var(--otm-color-surface); box-shadow: -1px 0 0 var(--otm-color-border); min-width: 112px; }
+  .cms-wiz-foot { flex-wrap: nowrap; gap: var(--otm-space-sm); padding: var(--otm-space-sm) 0; }
+  .cms-wiz-foot button { flex: 1 1 0; min-width: 0; padding: 0 var(--otm-space-sm); white-space: nowrap; }
+  .cms-pager { gap: var(--otm-space-sm); }
+}
+
+/* Vòng 19 (dogfood picky): ô nhập nằm ngoài `.admin-field` (Điều chỉnh ± của tổng giá tuyến) trước đây rơi về kiểu mặc định của trình duyệt (nền trắng, viền xám) — cho khớp C19. Nút chọn màu tuyến (C45) không có chữ nhưng thừa hưởng font/màu mặc định của <button>. */
+.cms-app input.admin-input { background: var(--otm-color-bg); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-md); padding: 10px 12px; font: inherit; font-size: var(--otm-text-body); color: var(--otm-color-text); min-height: 44px; box-sizing: border-box; }
+.cms-mau button { font: inherit; font-size: var(--otm-text-body); color: var(--otm-color-text); }
+
+/* Vòng 19 (dogfood mobile): `.admin-table` (v1) có `overflow: hidden` khiến `position: sticky` của cột Tên/Thao tác không dính — vùng cuộn thật là `.cms-table-wrap`.
+   Cột Tên bị bóp còn ~57px (Điểm) nên chữ vỡ từng ký tự: cho cột Tên rộng tối thiểu và chỉ ngắt ở khoảng trắng. Ô nhập cuối wizard không bị thanh nút dính đáy che. */
+.cms-table-wrap .admin-table { overflow: visible; }
+html:has(.cms-wiz-foot) { scroll-padding-bottom: 96px; }
+@media (max-width: 600px) {
+  .cms-table-wrap .admin-table td.cms-col-ten, .cms-table-wrap .admin-table th.cms-col-ten { min-width: 150px; overflow-wrap: break-word; word-break: normal; white-space: normal; }
+}
+
+/* Vòng 20 — cột Mã là ô chữ nền nhạt bo 4px (AC-87); tiêu đề cột Thao tác căn phải cho khớp nút */
+.cms-app .cms-ma { display: inline-block; background: var(--otm-color-fill-subtle); color: var(--otm-color-text-strong); border-radius: var(--otm-radius-sm); padding: var(--otm-space-xs) var(--otm-space-sm); font-size: var(--otm-text-small); font-weight: 500; }
+.cms-app .admin-table th.cms-col-tt { text-align: right; }
+
+/* Vòng 20 — màn hẹp: thanh bên thu lên trên phải kéo hết chiều ngang; ô bảng đệm gọn để cột Tên không bị bóp */
+@media (max-width: 1024px) { .cms-side { align-self: stretch; } }
+@media (max-width: 600px) {
+  .cms-app .admin-table th, .cms-app .admin-table td { padding-left: var(--otm-space-md); padding-right: var(--otm-space-md); }
+  .cms-app .admin-table td { height: auto; }
+}
+
+/* Vòng 20 — sửa từ dogfood đợt 1 (vai picky, số đo thật) */
+/* F3: ô lỗi phải đỏ viền — đặc hiệu phải ≥ luật ô nhập chung (có 3 :not) */
+.cms-app .admin-field.has-error input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .cms-app .admin-field.has-error select, .cms-app .admin-field.has-error textarea { border-color: var(--otm-color-danger); }
+/* F1: ô chọn tệp theo token (bản v1 để #22222C/#F6F6F9/16px/bo 6px) */
+.cms-app .admin-field input[type="file"] { width: 100%; min-height: 44px; padding: var(--otm-space-sm) var(--otm-space-md); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-md); background: var(--otm-color-surface); color: var(--otm-color-text); font-family: inherit; font-size: var(--otm-text-body); }
+.cms-app input[type="file"]::file-selector-button { margin-right: var(--otm-space-md); padding: var(--otm-space-xs) var(--otm-space-md); border: none; border-radius: var(--otm-radius-md); background: var(--otm-color-fill-subtle); color: var(--otm-color-text-strong); font-family: inherit; font-size: var(--otm-text-small); font-weight: 500; cursor: pointer; }
+/* F2: nút Xoá xác nhận trong hộp thoại — nền nhạt chỉ đạt 4.41:1, dùng nền đặc (4.83:1) */
+.cms-modal-actions .admin-btn-danger { background: var(--otm-color-danger); color: var(--otm-color-on-primary); }
+/* F4: placeholder theo token, không dùng #757575 của trình duyệt */
+.cms-app input::placeholder, .cms-app textarea::placeholder { color: var(--otm-color-text-muted); opacity: 1; }
+/* F5: "Sửa" trong bảng cùng tông chữ muted như các thao tác khác (prototype đã chốt) */
+.cms-app .admin-table .cms-row-actions .admin-btn-edit { color: var(--otm-color-text-muted); }
+/* F6: nền phía sau khung (cuộn quá đáy/overscroll) là nền khu làm việc, không lộ nền trang v1 */
+body:has(.cms-app) { background: var(--otm-color-bg); }
+/* F7: nút chính phản hồi hover cả ngoài hộp thoại */
+.cms-app .admin-btn-primary:hover:not(:disabled) { opacity: .9; }
+/* F8/F9: khuôn đang tải nhìn thấy được trên nền trang; khuôn lỗi dùng nền báo lỗi của gói */
+.cms-skeleton { background: var(--otm-color-fill-subtle); }
+.cms-empty.is-error { background: var(--otm-color-danger-bg); }
+/* F13: thanh cuộn của thanh bên hợp nền navy */
+.cms-side-nav { scrollbar-width: thin; scrollbar-color: var(--otm-color-sidebar-divider) transparent; }
+
+.cms-app strong { font-weight: 600; }
+
+/* Vòng 20 — sửa từ dogfood đợt 1 (vai newbie): số ①–⑥ + chú thích thanh bên đọc được; lựa chọn đang chọn tô nền như prototype */
+.cms-side-item .step { font-size: var(--otm-text-small); }
+.cms-tabs button[aria-selected="true"], .cms-thu-btn[aria-pressed="true"] { background: var(--otm-color-primary); border-color: var(--otm-color-primary); color: var(--otm-color-on-primary); }
+
+/* Vòng 20 — sửa từ dogfood đợt 1 (vai edge): tên dài liền không dấu cách không được làm hộp thoại xác nhận tràn / breadcrumb cao gấp 3 */
+.cms-modal { overflow-wrap: anywhere; }
+.cms-modal p { min-width: 0; }
+.cms-crumb strong { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+
+/* Vòng 20 — sửa từ dogfood đợt 2 (vai mobile): "Quản trị viên" ở chân thanh bên đủ 12px; cột Mã (phụ) ẩn ở ≤600px như các cột phụ khác để Thao tác dính phải không che cột Tên */
+.cms-side-user .who small { font-size: var(--otm-text-small); }
+
+/* =====================================================================================================================
+   Vòng 22 (AC-96..AC-102) — CMS v2 khớp 100% bản thiết kế + upload. Khối này CỐ Ý nằm cuối file và đảo các luật vòng 19
+   ("mọi nút/ô chạm 44px", AC-83): nút 36px · ô nhập 38px · nút thao tác dòng 28px. Chỉ token gói otm.
+   ===================================================================================================================== */
+
+/* --- Thanh bên: icon riêng từng mục + chấm nhỏ bên phải mục đang mở (C55) --- */
+.cms-side-item { justify-content: flex-start; gap: var(--otm-space-md); }
+.cms-side-item .cms-icon { flex: none; }
+.cms-side-nhan { flex: 1 1 auto; min-width: 0; }
+.cms-side-item .step { margin-left: auto; }
+.cms-side-dot { flex: none; width: 4px; height: 4px; border-radius: var(--otm-radius-pill); background: currentColor; }
+
+/* --- Thanh trên: breadcrumb "Open Tour / Quản lý <Mục>" + icon tìm + chuông --- */
+.cms-body > .cms-topbar:first-child { display: flex; align-items: center; justify-content: space-between; gap: var(--otm-space-md); margin: calc(-1 * var(--cms-gutter)) calc(-1 * var(--cms-gutter)) var(--cms-gutter); padding: 0 var(--cms-gutter); min-height: var(--otm-size-topbar-height); background: var(--otm-color-surface); border-bottom: 1px solid var(--otm-color-border); }
+.cms-topbar .cms-crumb { margin: 0; min-width: 0; }
+.cms-topbar-icons { display: flex; align-items: center; gap: var(--otm-space-sm); margin-left: auto; color: var(--otm-color-text-muted); }
+.cms-topbar-search, .cms-topbar-bell { width: var(--otm-size-action-height); height: var(--otm-size-action-height); display: inline-flex; align-items: center; justify-content: center; border: 0; background: none; color: inherit; border-radius: var(--otm-radius-md); padding: 0; }
+.cms-topbar-search { cursor: pointer; }
+.cms-topbar-search:hover { background: var(--otm-color-fill-subtle); color: var(--otm-color-text); }
+.cms-topbar-bell { cursor: default; }
+/* màn không có ô tìm → không vẽ nút chết */
+.cms-body:not(:has(input[type="search"])) .cms-topbar-search { display: none; }
+
+/* --- Dòng "← Danh sách / <tên>" (trang chi tiết, wizard) --- */
+.cms-backline { display: flex; align-items: center; justify-content: space-between; gap: var(--otm-space-lg); flex-wrap: wrap; margin-bottom: var(--otm-space-xl); font-size: var(--otm-text-title); font-weight: 600; color: var(--otm-color-text); min-width: 0; }
+.cms-backline nav { min-width: 0; overflow-wrap: anywhere; }
+.cms-backline a { color: var(--otm-color-text-muted); font-weight: 500; font-size: var(--otm-text-body); text-decoration: none; }
+.cms-backline a:hover { color: var(--otm-color-text); text-decoration: underline; }
+.cms-backline strong { font-weight: 600; }
+.cms-backline-phai { display: flex; align-items: center; gap: var(--otm-space-sm); flex-wrap: wrap; }
+
+/* --- Cỡ nút / ô nhập / nút thao tác (AC-96): 36 · 38 · 28 --- */
+.cms-app .admin-btn-primary, .cms-app .admin-btn-ghost, .cms-app .cms-modal-actions button, .cms-app .cms-head .admin-btn-primary, .cms-app .cms-head .admin-btn-ghost,
+.cms-app .cms-empty .admin-btn-primary, .cms-app .cms-lines-head button, .cms-app .cms-inline > button, .cms-app .cms-nd + button, .cms-app .cms-fieldset > button.admin-btn-ghost,
+.cms-app .cms-daycard button, .cms-app .cms-nd button, .cms-app .cms-addon-list button, .cms-app .cms-status-select, .cms-app .cms-wiz-foot button {
+  height: var(--otm-size-button-height); min-height: var(--otm-size-button-height); padding-top: 0; padding-bottom: 0; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+}
+.cms-app .admin-table .cms-row-actions button, .cms-app .admin-table .cms-row-actions .admin-btn-ghost, .cms-app .admin-table .cms-row-actions .admin-btn-danger, .cms-app .admin-table .cms-row-actions .admin-btn-edit,
+.cms-app .cms-row-actions button, .cms-app .cms-seg .cms-row-actions button {
+  height: var(--otm-size-action-height); min-height: var(--otm-size-action-height); min-width: 0; padding: 0 var(--otm-space-sm); display: inline-flex; align-items: center;
+}
+.cms-app .admin-field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .cms-app .admin-field select, .cms-app .cms-filters input, .cms-app .cms-filters select, .cms-app .cms-tong input,
+.cms-app .cms-line-edit input, .cms-app input.admin-input {
+  height: var(--otm-size-input-height); min-height: var(--otm-size-input-height); box-sizing: border-box;
+}
+.cms-app .cms-line-edit button, .cms-app .cms-moc-edit > li > button, .cms-app .cms-chips .chip button { min-height: var(--otm-size-button-height); min-width: var(--otm-size-button-height); }
+.cms-app a.cms-linkish { min-height: 0; padding: 0; display: inline; }
+.cms-app .cms-thumb-x { width: 22px; height: 22px; }
+/* nút Menu của thanh bên ở màn hẹp: thiết kế không vẽ màn hẹp nên giữ 44px (DECISIONS vòng 22) */
+.cms-app .cms-side-toggle { height: 44px; min-height: 44px; }
+/* Sửa hồi quy (Authority báo trên production): luật cỡ nút chung ở trên (.cms-app .admin-btn-ghost, cùng 0,2,0)
+   vô tình đè mất display:none gốc của nút Menu (chỉ 1 lớp .cms-side-toggle, dòng 95) — nút hiện ra cả ở màn
+   rộng dù sidebar đã hiện sẵn, bấm không thấy gì đổi. Đặt lại đúng độ ưu tiên (2 lớp, sau trong file để thắng). */
+.cms-app .cms-side-toggle { display: none; }
+@media (max-width: 1024px) {
+  .cms-app .cms-side-toggle { display: block; }
+}
+
+/* --- Bộ lọc danh sách xếp DỌC, mỗi ô rộng hết khung (Điểm) --- */
+.cms-filters.is-stack { flex-direction: column; align-items: stretch; }
+.cms-filters.is-stack > * { flex: none; width: 100%; max-width: 100%; }
+
+/* --- Chip trạng thái "Ngừng" xám như thiết kế; chip loại có màu (C53) --- */
+.cms-badge.off { background: var(--otm-color-fill-subtle); color: var(--otm-color-chip-neutral-text); }
+.cms-tchip { display: inline-flex; align-items: center; padding: 2px var(--otm-space-sm); border-radius: var(--otm-radius-pill); font-size: var(--otm-text-small); font-weight: 500; white-space: nowrap; background: var(--otm-color-fill-subtle); color: var(--otm-color-chip-neutral-text); }
+.cms-tchip.tone-sky { background: var(--otm-color-chip-sky-bg); color: var(--otm-color-chip-sky-text); }
+.cms-tchip.tone-violet { background: var(--otm-color-chip-violet-bg); color: var(--otm-color-chip-violet-text); }
+.cms-tchip.tone-purple { background: var(--otm-color-chip-purple-bg); color: var(--otm-color-chip-purple-text); }
+.cms-tchip.tone-orange { background: var(--otm-color-chip-orange-bg); color: var(--otm-color-chip-orange-text); }
+.cms-tchip.tone-amber { background: var(--otm-color-warning-bg); color: var(--otm-color-chip-amber-text); }
+.cms-tchip.tone-teal { background: var(--otm-color-chip-teal-bg); color: var(--otm-color-chip-teal-text); }
+.cms-tchip.tone-blue { background: var(--otm-color-chip-blue-bg); color: var(--otm-color-chip-blue-text); }
+.cms-tchip.tone-gray { background: var(--otm-color-chip-gray-bg); color: var(--otm-color-chip-gray-text); }
+.cms-tchip.tone-danger { background: var(--otm-color-danger-bg); color: var(--otm-color-chip-danger-text); }
+.cms-tchip.tone-success { background: var(--otm-color-success-bg); color: var(--otm-color-success-text); }
+.cms-tchip.tone-neutral { background: var(--otm-color-fill-subtle); color: var(--otm-color-chip-neutral-text); }
+
+/* --- Mã: chữ đơn cách trơn (không còn ô xám bo góc); số căn phải, đơn cách --- */
+.cms-app .cms-ma { background: none; border-radius: 0; padding: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--otm-text-small); font-weight: 400; color: var(--otm-color-text-strong); }
+.cms-app .cms-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--otm-text-small); }
+.cms-app .admin-table th.cms-num, .cms-app .admin-table td.cms-num { text-align: right; }
+.cms-app .cms-sub-dong { display: block; font-size: var(--otm-text-small); color: var(--otm-color-text-muted); }
+
+/* --- Hộp thoại form: rộng ~672px, lưới 2 cột, dấu * đỏ ở ô bắt buộc, Xoá bên trái chân form --- */
+.cms-modal { max-width: 672px; }
+.cms-modal.cms-modal-nho { max-width: 440px; }
+.cms-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--otm-space-lg); }
+.cms-form-grid > * { min-width: 0; }
+.cms-form-grid > .cms-span2, .cms-span2 { grid-column: 1 / -1; }
+@media (max-width: 600px) { .cms-form-grid { grid-template-columns: 1fr; } }
+.cms-app .admin-field.is-required > label::after, .cms-app .cms-upload-field.is-required .cms-upload-nhan::after { content: " *"; color: var(--otm-color-danger); }
+.cms-app .cms-hint { display: block; }
+.cms-modal-actions .cms-xoa-trai { margin-right: auto; background: var(--otm-color-danger-bg); color: var(--otm-color-chip-danger-text); }
+.cms-app .cms-modal-actions .admin-btn-ghost:not(.admin-btn-danger) { background: var(--otm-color-fill-subtle); color: var(--otm-color-text-strong); }
+
+/* --- Công tắc "Đang hoạt động" --- */
+.cms-switch { position: relative; display: inline-flex; align-items: center; gap: var(--otm-space-sm); cursor: pointer; font-size: var(--otm-text-body); font-weight: 500; color: var(--otm-color-text-strong); }
+.cms-app .cms-switch input[type="checkbox"] { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.cms-switch-track { flex: none; position: relative; width: 36px; height: 20px; border-radius: var(--otm-radius-pill); background: var(--otm-color-text-muted); transition: background .15s; }
+.cms-switch-track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: var(--otm-radius-pill); background: var(--otm-color-surface); transition: transform .15s; }
+.cms-switch input:checked + .cms-switch-track { background: var(--otm-color-primary); }
+.cms-switch input:checked + .cms-switch-track::after { transform: translateX(16px); }
+.cms-switch input:focus-visible + .cms-switch-track { outline: 2px solid var(--otm-color-primary); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .cms-switch-track, .cms-switch-track::after { transition: none; } }
+
+/* --- Ô upload viền đứt (C52) --- */
+.cms-upload-nhan { font-size: var(--otm-text-body); font-weight: 500; color: var(--otm-color-text-strong); }
+.cms-upload-box { position: relative; display: flex; align-items: center; justify-content: center; min-height: 72px; padding: var(--otm-space-md); border: 1px dashed var(--otm-color-border); border-radius: var(--otm-radius-md); background: var(--otm-color-surface); color: var(--otm-color-text-muted); font-size: var(--otm-text-small); text-align: center; cursor: pointer; }
+.cms-upload-box:hover, .cms-upload-box.is-drag { border-color: var(--otm-color-primary); color: var(--otm-color-text); }
+.cms-upload-box:focus-within { outline: 2px solid var(--otm-color-primary); outline-offset: 2px; }
+.cms-upload-box.is-busy { cursor: progress; }
+.cms-app .admin-field input.cms-upload-input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+.cms-up-grid { list-style: none; margin: 0 0 var(--otm-space-sm); padding: 0; display: grid; grid-template-columns: minmax(0, 240px); gap: var(--otm-space-sm); }
+.cms-up-grid.nhieu { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.cms-up-thumb { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-md); background: var(--otm-color-bg); display: flex; align-items: center; justify-content: center; }
+.cms-up-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cms-up-hong { font-size: var(--otm-text-small); color: var(--otm-color-text-muted); padding: var(--otm-space-sm); text-align: center; }
+.cms-up-dan { font-size: var(--otm-text-small); }
+.cms-app button.cms-up-dan-nut { font-size: var(--otm-text-small); font-weight: 500; text-decoration: underline; cursor: pointer; }
+
+/* --- Bản đồ nhúng (C54) --- */
+.cms-map { display: block; width: 100%; height: 160px; border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-md); background: var(--otm-color-bg); }
+.cms-map-rong { display: flex; align-items: center; justify-content: center; height: 160px; border: 1px dashed var(--otm-color-border); border-radius: var(--otm-radius-md); background: var(--otm-color-bg); color: var(--otm-color-text-muted); font-size: var(--otm-text-small); text-align: center; padding: var(--otm-space-md); }
+
+/* --- Trang chi tiết: thẻ nhãn–giá trị --- */
+.cms-card { background: var(--otm-color-surface); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-lg); box-shadow: var(--otm-shadow-card); padding: var(--otm-space-xl); margin-bottom: var(--otm-space-lg); min-width: 0; }
+.cms-card-title { margin: 0 0 var(--otm-space-md); font-size: var(--otm-text-body); font-weight: 600; color: var(--otm-color-text); }
+.cms-info { margin: 0; display: flex; flex-direction: column; }
+.cms-info-row { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--otm-space-lg); padding: var(--otm-space-sm) 0; border-bottom: 1px solid var(--otm-color-border-subtle); font-size: var(--otm-text-body); }
+.cms-info-row:last-child { border-bottom: 0; }
+.cms-info-row dt { color: var(--otm-color-text-muted); }
+.cms-info-row dd { margin: 0; overflow-wrap: anywhere; }
+.cms-detail-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: var(--otm-space-lg); align-items: start; }
+.cms-detail-cols > * { min-width: 0; }
+.cms-gallery-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--otm-space-sm); }
+.cms-gallery-4 img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--otm-radius-md); border: 1px solid var(--otm-color-border); display: block; }
+@media (max-width: 900px) { .cms-detail-cols { grid-template-columns: 1fr; } .cms-gallery-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cms-info-row { grid-template-columns: 1fr; gap: 0; } }
+
+/* Dogfood pha I vòng 22 (vai picky, đo thật):
+   (1) nut Xoá trang chi tiết kế thừa nền --otm-color-fill-subtle từ .admin-btn-ghost chung → chỉ 4.41:1, dưới AA;
+       spec (DESIGN-SYSTEM.md §3 dòng "CMS v2 — chữ/viền nút Xoá trên card") chốt nền --otm-color-surface.
+   (2) chữ trong ô upload viền đứt (C52) bị .admin-field label (0,2,1) đè mất --otm-text-small/--otm-color-text-muted
+       vì .cms-upload-box tự nó LÀ <label> — nâng specificity để đúng khuôn C52. */
+.cms-app .admin-btn-ghost.admin-btn-danger { background: var(--otm-color-surface); }
+.cms-app .admin-btn-ghost.admin-btn-danger:hover:not(:disabled) { background: var(--otm-color-danger-bg); }
+.cms-app .admin-field label.cms-upload-box { font-size: var(--otm-text-small); color: var(--otm-color-text-muted); }
+.cms-app .admin-field label.cms-upload-box:hover, .cms-app .admin-field label.cms-upload-box.is-drag { color: var(--otm-color-text); }
+
+/* Vòng 24 — C56 thẻ thống kê · C57 thẻ chọn một trong hai (Booking, DESIGN-SYSTEM.md §4) — chỉ token `otm` */
+.cms-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--otm-space-lg); margin-bottom: var(--otm-space-lg); }
+.cms-stat { display: flex; flex-direction: column; gap: var(--otm-space-xs); background: var(--otm-color-surface); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-lg); padding: var(--otm-space-lg); }
+.cms-stat span { font-size: var(--otm-text-small); color: var(--otm-color-text-muted); }
+.cms-stat b { font-size: var(--otm-text-title); font-weight: 600; color: var(--otm-color-text-strong); overflow-wrap: anywhere; }
+.cms-stat small { font-size: var(--otm-text-small); color: var(--otm-color-text-muted); }
+.cms-choices { display: grid; grid-template-columns: 1fr 1fr; gap: var(--otm-space-md); margin-bottom: var(--otm-space-lg); }
+.cms-choice { display: flex; flex-direction: column; align-items: flex-start; gap: var(--otm-space-xs); min-height: 44px; padding: var(--otm-space-md) var(--otm-space-lg); text-align: left; background: var(--otm-color-surface); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-md); color: var(--otm-color-text); font-family: inherit; font-size: var(--otm-text-body); cursor: pointer; }
+.cms-choice span { font-size: var(--otm-text-small); color: var(--otm-color-text-muted); }
+.cms-choice[aria-pressed="true"] { border-color: var(--otm-color-primary); background: var(--otm-color-chip-blue-bg); }
+.cms-choice:disabled { opacity: .6; cursor: not-allowed; }
+@media (max-width: 768px) { .cms-stats { grid-template-columns: 1fr 1fr; } .cms-choices { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .cms-stats { grid-template-columns: 1fr; } }
+
+/* Vòng 24 — sửa theo dogfood đợt 1 */
+/* `.cms-sr` là position:absolute; không có chỗ neo thì "Thao tác" văn bản ẩn trôi ra tận mép bảng làm cả trang cuộn ngang (picky/edge) */
+.cms-table-wrap { position: relative; }
+.cms-table-wrap .cms-num, .cms-app .admin-table th.cms-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cms-cat { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+/* Booking: cột Hành trình/Đại lý/Khách đại diện không bị các cột nowrap bóp (tên dài vẫn gãy dòng, không tràn) */
+.cms-table-wrap .cms-bk td, .cms-table-wrap .cms-bk th { white-space: normal; }
+.cms-table-wrap .cms-bk td:nth-child(3) { min-width: 200px; }
+.cms-table-wrap .cms-bk td:nth-child(4), .cms-table-wrap .cms-bk td:nth-child(5) { min-width: 140px; }
+.cms-table-wrap .cms-bk td .cms-ma, .cms-table-wrap .cms-bk td .cms-tchip { white-space: nowrap; }
+.cms-table-wrap .cms-bk td { max-width: 280px; }
+/* thẻ thống kê tô số theo ý nghĩa như thiết kế (chữ chip trên nền trắng đã đạt AA ở §3) */
+.cms-stat.tone-blue b { color: var(--otm-color-chip-blue-text); }
+.cms-stat.tone-success b { color: var(--otm-color-success-text); }
+.cms-stat.tone-danger b { color: var(--otm-color-chip-danger-text); }
+/* C57: dòng phụ trên nền xanh nhạt đạt AA (muted chỉ 4.38:1); tiêu đề 600 như thang chữ otm */
+.cms-choice b { font-weight: 600; }
+.cms-choice[aria-pressed="true"] span { color: var(--otm-color-chip-neutral-text); }
+/* nhãn tab/bước chưa chọn: muted trên nền xám chỉ 4.35:1 → chữ trung tính đậm hơn */
+.cms-steps button, .cms-ch-tabs button { color: var(--otm-color-chip-neutral-text); }
+/* C58: vùng bấm ≥ 44px */
+.cms-switch { min-height: 44px; }
+/* bộ lọc Booking: ô đều nhau, ô ngày có nhãn nhìn thấy */
+.cms-filters select { flex: 1 1 170px; max-width: 260px; }
+.cms-loc-ngay { display: flex; flex-direction: column; gap: 2px; flex: 1 1 150px; max-width: 200px; font-size: var(--otm-text-small); color: var(--otm-color-text-muted); }
+.cms-loc-ngay input { flex: none; width: 100%; min-width: 0; }
+.cms-ketqua { align-self: center; }
+/* S35 Cấu hình: bảng tab dọc bên trái + thẻ nội dung bên phải (đúng bản thiết kế) */
+.cms-ch { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--otm-space-lg); align-items: start; }
+.cms-ch-tabs { display: flex; flex-direction: column; gap: var(--otm-space-xs); background: var(--otm-color-surface); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-lg); box-shadow: var(--otm-shadow-card); padding: var(--otm-space-md); }
+.cms-ch-tabs button { display: flex; align-items: center; gap: var(--otm-space-md); min-height: var(--otm-size-button-height); padding: 0 var(--otm-space-md); border: 0; border-radius: var(--otm-radius-md); background: transparent; font-family: inherit; font-size: var(--otm-text-body); font-weight: 500; text-align: left; cursor: pointer; }
+.cms-ch-tabs button .n { flex: none; width: 22px; height: 22px; border-radius: var(--otm-radius-pill); border: 1px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: var(--otm-text-small); }
+.cms-ch-tabs button[aria-selected="true"] { background: var(--otm-color-primary); color: var(--otm-color-on-primary); }
+.cms-ch-tabs button.err { color: var(--otm-color-danger); }
+.cms-ch-tabs button.err[aria-selected="true"] { background: var(--otm-color-danger-bg); }
+.cms-ch-nhom { grid-column: 1 / -1; margin: var(--otm-space-md) 0 0; font-size: var(--otm-text-small); font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: var(--otm-color-text-muted); }
+.cms-ch-ck > .admin-field { background: var(--otm-color-fill-subtle); border: 1px solid var(--otm-color-border); border-radius: var(--otm-radius-md); padding: var(--otm-space-md); }
+.cms-switch-box { background: var(--otm-color-chip-blue-bg); color: var(--otm-color-chip-blue-text); border-radius: var(--otm-radius-md); padding: var(--otm-space-sm) var(--otm-space-lg); }
+.cms-switch-box .cms-switch, .cms-switch-box .cms-hint { color: var(--otm-color-chip-blue-text); }
+@media (max-width: 768px) {
+  .cms-ch { grid-template-columns: minmax(0, 1fr); }
+  .cms-ch-tabs { flex-direction: row; overflow-x: auto; }
+  .cms-ch-tabs button { flex: none; }
+}
+/* Booking có 9 cột: đệm ô gọn lại để ở 1280px không phải cuộn ngang trong khung */
+.cms-table-wrap .cms-bk th, .cms-table-wrap .cms-bk td { padding-left: var(--otm-space-md); padding-right: var(--otm-space-md); }
+.cms-table-wrap .cms-bk td:nth-child(3) { min-width: 150px; }
+.cms-table-wrap .cms-bk td:nth-child(4), .cms-table-wrap .cms-bk td:nth-child(5) { min-width: 108px; }
+/* Màn 320px: hai cột dính (Tên/Mã + Thao tác) chiếm 262px của khung 286px — chỉ còn khe cuộn 24px. Thu hẹp để còn đọc được các cột giữa. */
+@media (max-width: 360px) {
+  .cms-table-wrap .admin-table td.cms-col-ten, .cms-table-wrap .admin-table th.cms-col-ten { min-width: 104px; }
+  .cms-table-wrap .admin-table .cms-col-tt { min-width: 76px; }
+}
+.cms-ch-luu { margin-top: var(--otm-space-lg); }
+
+/* Vòng 28 (dogfood newbie #1): nút nguy hiểm TRONG hộp thoại (Xoá / Bỏ thay đổi) — dòng `.cms-app .admin-btn-ghost.admin-btn-danger`
+   ở trên đặt nền trắng cho nút trên card nhưng chữ lấy `--otm-color-on-primary` (trắng) từ `.cms-modal-actions .admin-btn-danger` → chữ trắng
+   trên nền trắng. Hộp thoại giữ đúng khuôn: nền danger, chữ trắng. */
+.cms-app .cms-modal-actions .admin-btn-ghost.admin-btn-danger { background: var(--otm-color-danger); color: var(--otm-color-on-primary); }
+.cms-app .cms-modal-actions .admin-btn-ghost.admin-btn-danger:hover:not(:disabled) { background: var(--otm-color-danger); filter: brightness(0.92); }
+/* Ô ảnh bắt buộc bị bỏ trống: viền đỏ như các ô khác (dogfood newbie #9) */
+.cms-app .has-error .cms-upload-box { border-color: var(--otm-color-danger); }
+
+/* ===== Vòng 30 (AC-133, B1): khung hộp thoại khớp bản thiết kế BA =====
+   Đo bản thiết kế 2026-11-21: bo 16px · đầu 61px (pad 16/24, tiêu đề + ×, kẻ dưới) · thân pad 20/24 · chân pad 16/24 kẻ trên ·
+   căn giữa màn · rộng 384 (Dịch vụ, Loại xe) / 512 (Xe) / 672 / 896 (Khách sạn, Đại lý). Chỉ đổi khung — token otm không đổi. */
+.cms-modal { padding: 0; margin: auto; border-radius: 16px; }
+.cms-modal.cms-modal-w384 { max-width: 384px; }
+.cms-modal.cms-modal-w512 { max-width: 512px; }
+.cms-modal.cms-modal-w896 { max-width: 896px; }
+.cms-modal-head { display: flex; align-items: center; justify-content: space-between; gap: var(--otm-space-md); padding: var(--otm-space-lg) var(--otm-space-xl); border-bottom: 1px solid var(--otm-color-border); }
+.cms-modal-head h3 { margin: 0; }
+.cms-modal-x { flex: none; width: 32px; height: 32px; min-height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: none; border-radius: var(--otm-radius-md); background: none; color: var(--otm-color-text-muted); font-family: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
+.cms-modal-x:hover:not(:disabled) { background: var(--otm-color-fill-subtle); color: var(--otm-color-text-strong); }
+.cms-modal-body { padding: 20px var(--otm-space-xl) 0; }
+.cms-modal-body:not(:has(.cms-modal-actions)) { padding-bottom: 20px; }
+.cms-modal .cms-modal-actions { margin: 20px calc(-1 * var(--otm-space-xl)) 0; padding: var(--otm-space-lg) var(--otm-space-xl); border-top: 1px solid var(--otm-color-border); border-radius: 0 0 16px 16px; }
+
+/* ===== Vòng 30 (AC-134): màn Xe khớp bản thiết kế ===== */
+.cms-app .cms-bks { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 600; }
+.cms-giay-dk { border: none; margin: 0 0 var(--otm-space-lg); padding: 0; min-width: 0; }
+.cms-giay-dk legend { padding: 0; margin-bottom: var(--otm-space-sm); font-size: var(--otm-text-body); font-weight: 500; color: var(--otm-color-text-strong); }
+.cms-detail-2col { margin-bottom: var(--otm-space-lg); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--otm-space-lg); align-items: start; }
+.cms-detail-2col > .cms-card { margin-bottom: 0; }
+@media (max-width: 900px) { .cms-detail-2col { grid-template-columns: 1fr; } }
+.cms-detail-tt { margin: 0 0 var(--otm-space-lg); }
+.cms-card-sub { margin: 0 0 var(--otm-space-sm); font-size: var(--otm-text-body); font-weight: 600; color: var(--otm-color-text-strong); }
+.cms-giay-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--otm-space-xs); min-height: 80px; padding: var(--otm-space-md); border: 1px dashed var(--otm-color-border); border-radius: var(--otm-radius-md); color: var(--otm-color-text-muted); font-size: var(--otm-text-small); text-align: center; }
+.cms-giay-box img { max-width: 100%; max-height: 240px; border-radius: var(--otm-radius-md); display: block; }
+.cms-giay-icon { font-size: 22px; }
+.cms-xe-not { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--otm-space-sm); }
+.cms-xe-not li { display: flex; align-items: center; gap: var(--otm-space-md); padding: var(--otm-space-md) var(--otm-space-lg); background: var(--otm-color-bg); border-radius: var(--otm-radius-md); }
+.cms-xe-not-ten { flex: 1 1 auto; min-width: 0; }
+.cms-up-pdf { padding: var(--otm-space-sm); text-align: center; }
+/* Nhóm Giấy đăng kiểm: nhãn hai ô số/ngày HIỆN (bản thiết kế chỉ có chữ mẫu, nhưng gõ xong chữ mẫu mất là hết biết ô nào — dogfood newbie vòng 30); nhãn ô tải ẩn vì ô đã tự mô tả */
+.cms-giay-dk .cms-upload-nhan { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.cms-up-thumb:has(.cms-up-pdf) { aspect-ratio: auto; min-height: 72px; }
+
+/* ===== Vòng 30 — sửa theo số đo dogfood (harness-user-picky) ===== */
+/* Khung hộp thoại: đo bản thiết kế — tiêu đề 16px, đầu 60.8px (nút × 28), kẻ slate-100, shadow-2xl, nền đen 40% + blur 2px, cao tối đa 90vh,
+   chỉ THÂN cuộn (đầu và chân đứng yên). Nền mờ dùng giá trị của bản thiết kế (otm chưa có token scrim; --color-scrim là của gói hetuyen nên bỏ). */
+.cms-modal-backdrop { background: rgba(0, 0, 0, 0.4); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+.cms-modal { display: flex; flex-direction: column; max-height: 90vh; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+.cms-modal-head { flex: none; border-bottom-color: var(--otm-color-border-subtle); }
+.cms-modal-head h3 { font-size: 16px; }
+.cms-modal-x { width: 28px; height: 28px; min-height: 28px; font-size: 20px; }
+.cms-modal-x:disabled { opacity: .4; cursor: not-allowed; }
+.cms-modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.cms-modal .cms-modal-actions { margin-top: 4px; border-top-color: var(--otm-color-border-subtle); }
+.cms-modal h4.cms-section-title { margin: var(--otm-space-lg) 0 var(--otm-space-sm); font-size: var(--otm-text-small); font-weight: 600; text-transform: uppercase; letter-spacing: .6px; color: var(--otm-color-text-muted); }
+/* Hai luật `.cms-app .admin-field label { display:block }` đè công tắc và ô tải khi chúng nằm trong .admin-field → công tắc rộng 0, chữ ô tải dính mép trên */
+.cms-app .admin-field .cms-switch { display: inline-flex; }
+.cms-app .admin-field label.cms-upload-box { display: flex; }
+.cms-giay-dk .cms-pair { gap: var(--otm-space-sm); }
+.cms-giay-dk .cms-upload-box { min-height: 48px; padding: var(--otm-space-sm); }
+/* Trang chi tiết: thẻ đệm 20px không bóng, cột nhãn 144px, giá trị đậm 500 (số đo bản thiết kế) */
+.cms-app .cms-card { padding: 20px; box-shadow: none; }
+.cms-info-row { grid-template-columns: 144px minmax(0, 1fr); }
+.cms-info-row dd { font-weight: 500; }
+/* Hover nút hộp thoại (dogfood picky): Lưu đậm hơn thay vì mờ đi (opacity .9 làm chữ trắng tụt còn 4.45:1), Huỷ có hover */
+.cms-app .cms-modal .admin-btn-primary:hover:not(:disabled) { opacity: 1; filter: brightness(0.9); }
+.cms-app .cms-modal-actions .admin-btn-ghost:not(.admin-btn-danger):hover:not(:disabled) { background: var(--otm-color-border); }
+/* Luật 144px ở trên nằm SAU media query của vòng 22 nên đè mất việc xếp dọc nhãn–giá trị ở màn hẹp (dogfood mobile vòng 30) — đặt lại */
+@media (max-width: 900px) { .cms-info-row { grid-template-columns: 1fr; gap: 0; } }
+.cms-giay-dk { margin-top: var(--otm-space-md); }

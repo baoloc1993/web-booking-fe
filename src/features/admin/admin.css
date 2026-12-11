@@ -1,0 +1,730 @@
+/* Layout Admin và Menu điều hướng */
+.admin-app {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-header-shell {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  width: 100%;
+}
+
+.admin-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: relative;
+  z-index: 901;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.admin-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.admin-brand-logo {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.admin-brand-title {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: -0.5px;
+}
+
+.admin-brand-badge {
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.admin-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-chip);
+  text-decoration: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.admin-nav-link:hover {
+  color: var(--color-text);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.admin-nav-link.is-active {
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  font-weight: 700;
+}
+
+.admin-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-header-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: var(--radius-chip);
+  transition: all 0.15s ease;
+}
+
+.admin-header-link:hover {
+  color: var(--color-text);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.admin-user-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.admin-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--color-danger);
+  padding: 6px 12px;
+  border-radius: var(--radius-chip);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.admin-logout-btn:hover {
+  background: rgba(196, 47, 47, 0.08);
+  border-color: rgba(196, 47, 47, 0.2);
+}
+
+.admin-burger {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--color-text);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.admin-burger:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--color-primary);
+}
+
+/* ── Mobile menu sliding panel (giống SiteHeader) ────────────────────────── */
+.admin-mobile-menu-wrap {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 890;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows .26s cubic-bezier(.22, .61, .36, 1),
+    opacity .18s ease-out,
+    visibility .26s;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+  background: var(--color-surface);
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.admin-mobile-menu-wrap.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.admin-mobile-menu-panel {
+  overflow: hidden;
+  min-height: 0;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  background: var(--color-surface);
+  padding: 14px 16px 18px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+.admin-mobile-nav,
+.admin-mobile-menu-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-mobile-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  text-decoration: none;
+  color: var(--color-text);
+  font-size: var(--text-base);
+  font-weight: 600;
+  border-radius: var(--radius-chip);
+  transition: all 0.15s ease;
+}
+
+.admin-mobile-link:hover,
+.admin-mobile-link:active {
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--color-primary);
+}
+
+.admin-mobile-link.is-active {
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.admin-mobile-divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 8px 4px;
+}
+
+.admin-mobile-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.admin-mobile-logout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--color-danger);
+  font-size: var(--text-base);
+  font-weight: 600;
+  padding: 10px 16px;
+  cursor: pointer;
+  border-radius: var(--radius-chip);
+  width: 100%;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.admin-mobile-logout:hover {
+  background: rgba(196, 47, 47, 0.08);
+  border-color: rgba(196, 47, 47, 0.2);
+}
+
+/* ── Responsive breakpoint cho Header Admin ──────────────────────────────── */
+@media (min-width: 992px) {
+  .admin-mobile-menu-wrap {
+    display: none !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .desktop-only {
+    display: none !important;
+  }
+
+  .admin-burger {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-mobile-menu-wrap {
+    transition: none;
+  }
+}
+
+.admin-main {
+  flex: 1;
+  padding-bottom: 64px;
+}
+
+/* Trang admin CRUD tour (S3/S4/S5, vòng 4) — tái dùng token đã chốt, không token mới
+   (DESIGN-SYSTEM.md C17–C22). */
+.admin-shell {
+  max-width: 640px;
+  margin: 32px auto;
+  padding: 0 var(--space-md);
+}
+
+.admin-shell.login-shell {
+  max-width: 520px;
+  margin: 80px auto 48px;
+}
+
+.admin-login-btn {
+  width: 100%;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border: none;
+  border-radius: var(--radius-chip);
+  padding: 12px 24px;
+  font-size: var(--text-base);
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: var(--space-sm);
+  transition: all 0.15s ease;
+  display: block;
+}
+
+.admin-login-btn:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+
+.admin-login-btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.admin-login-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.admin-shell.wide {
+  max-width: 1200px;
+}
+
+.admin-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-xl);
+}
+
+.admin-title {
+  margin: 0 0 var(--space-lg);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.admin-field label {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.admin-field input,
+.admin-field select,
+.admin-field textarea {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-chip);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+
+.admin-field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.admin-field.has-error input,
+.admin-field.has-error select,
+.admin-field.has-error textarea {
+  border-color: var(--color-danger);
+}
+
+/* Thông báo lỗi tự thân dùng --color-text cho chữ đọc được — --color-danger chỉ tô
+   viền/icon (DESIGN-SYSTEM.md §3, dòng chú thích dưới bảng tương phản; đúng quy ước
+   .state-block.error đã dùng ở trang công khai). Lệch phát hiện qua dogfood đợt 1
+   (harness-user-picky, đo computed style thật). */
+.admin-field .err-msg,
+.admin-photo .err-msg {
+  color: var(--color-text);
+  font-size: var(--text-xs);
+}
+
+.admin-btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 10px 24px;
+  font-size: var(--text-base);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-btn-primary:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+.admin-btn-ghost {
+  background: none;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* "Sửa" (C18) viền --color-primary, không dùng viền xám mặc định của .admin-btn-ghost —
+   lệch phát hiện qua dogfood đợt 1 (harness-user-picky). */
+.admin-btn-edit {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.admin-btn-danger {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  /* Vòng 12 (AC-52a) — nút "Lưu" + tiêu đề dính khi cuộn form dài, không phải
+     cuộn ngược lên đầu trang để lưu (dogfood vòng 4 vai mobile). */
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--color-bg);
+  padding: var(--space-sm) 0;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+}
+
+.admin-table th {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-photos {
+  display: flex;
+  gap: var(--space-lg);
+  margin: var(--space-lg) 0;
+  flex-wrap: wrap;
+}
+
+.admin-photo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.admin-photo label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.admin-photo-box {
+  position: relative;
+  width: 200px;
+  height: 140px;
+  background: var(--color-bg);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.admin-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-photo-box .edit-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-photo-box.uploading {
+  opacity: .5;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 4px;
+  margin: var(--space-lg) 0 var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Đúng C3 (dùng lại cho C21): đang chọn nền --color-primary/chữ --color-on-primary,
+   không active nền --color-surface/chữ --color-text, bo góc trên --radius-card (không
+   pill). Trước đó nền "none" (trong suốt) + bo --radius-chip — lệch phát hiện qua
+   dogfood đợt 1 (harness-user-picky, đo computed style thật). */
+.admin-tabs button {
+  background: var(--color-surface);
+  border: none;
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  cursor: pointer;
+}
+
+.admin-tabs button.active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.admin-day-row {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  display: grid;
+  grid-template-columns: 140px 1fr 200px;
+  gap: var(--space-md);
+  align-items: start;
+}
+
+.admin-day-row .admin-field {
+  margin-bottom: var(--space-sm);
+}
+
+.admin-day-row-head {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Vòng 11 (AC-46) — builder mốc giờ trong chặng lịch trình. */
+.admin-moc-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 1fr auto;
+  gap: var(--space-sm);
+  align-items: center;
+  margin-bottom: var(--space-sm);
+}
+
+.admin-moc-row input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-chip);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 720px) {
+  .admin-moc-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Vùng chạm 44px tối thiểu — trước đó chỉ 17px cao, dễ chạm hụt trên điện thoại
+   (phát hiện qua dogfood đợt 2, harness-user-mobile). */
+.admin-remove-link {
+  color: var(--color-danger);
+  background: none;
+  border: none;
+  font-size: var(--text-xs);
+  cursor: pointer;
+  min-height: 44px;
+  padding: var(--space-sm) 0;
+}
+
+.admin-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.admin-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-card);
+}
+
+.admin-add-link {
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.admin-error-banner {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-chip);
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-md);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.admin-empty {
+  padding: 48px;
+  text-align: center;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none !important;
+  }
+
+  .admin-mobile-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .admin-mobile-drawer {
+    display: block;
+  }
+
+  .admin-day-row {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-photos {
+    flex-direction: column;
+  }
+
+  /* Trước đó grid 2-3 cột cố định tràn ngang tới 736px trong khung 360px — bắt buộc
+     cuộn ngang liên tục để điền form (phát hiện qua dogfood đợt 2, harness-user-mobile). */
+  .admin-grid-3,
+  .admin-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== Đơn hàng (S10, vòng 6) — C27/C28 ===== */
+.admin-donhang-sub { color: var(--color-text-muted); font-size: var(--text-xs); }
+.admin-badge-trangthai { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.admin-trangthai-CHO_XAC_NHAN { background: var(--color-text-muted); }
+.admin-trangthai-DA_THANH_TOAN { background: var(--color-success); }
+.admin-trangthai-DA_HUY { background: var(--color-danger); }
+.admin-donhang-msg-ok { display: block; color: var(--color-success); font-size: var(--text-xs); margin-top: 4px; }
+.admin-donhang-msg-error { display: block; color: var(--color-danger); font-size: var(--text-xs); margin-top: 4px; }
+
+/* Dogfood vòng 6 (harness-user-picky): <select> trạng thái đơn hàng chưa có class riêng,
+   dùng nguyên style trần trình duyệt (viền #767676 ngoài token, border-radius 0,
+   font-size 13.333px không thuộc thang chữ nào) — style lại đúng token, cùng cỡ C19. */
+.admin-donhang-select {
+  font-family: inherit; font-size: var(--text-sm); color: var(--color-text);
+  background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-chip);
+  padding: 4px 8px;
+}

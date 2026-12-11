@@ -1,0 +1,9 @@
+/* Vòng 22 — Điểm · Khách sạn · Nhà hàng (AC-96..AC-102). Chỉ token gói otm. */
+.cms-app .cms-toado { margin-top: var(--otm-space-sm); }
+.cms-app .cms-toado .admin-field { margin-bottom: 0; }
+.cms-app .cms-map-cot { display: flex; flex-direction: column; gap: var(--otm-space-sm); }
+.cms-app .cms-card .cms-map, .cms-app .cms-card .cms-map-rong { height: 200px; }
+.cms-app .cms-anh-bia { display: block; width: 100%; max-height: 220px; object-fit: cover; border-radius: var(--otm-radius-md); border: 1px solid var(--otm-color-border); }
+.cms-app .cms-anh-rong { display: flex; align-items: center; justify-content: center; min-height: 96px; border: 1px dashed var(--otm-color-border); border-radius: var(--otm-radius-md); background: var(--otm-color-bg); color: var(--otm-color-text-muted); font-size: var(--otm-text-small); text-align: center; padding: var(--otm-space-md); }
+.cms-app .cms-gallery-4 .cms-anh-rong { aspect-ratio: 4 / 3; min-height: 0; }
+.cms-app .cms-chi-tiet-td { display: flex; align-items: center; gap: var(--otm-space-sm); flex-wrap: wrap; }

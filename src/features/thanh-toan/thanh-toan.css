@@ -1,0 +1,76 @@
+/* S8/S9 (vòng 6) — C23-C26. Nút chính tái dùng đúng style pill của
+   .open-tour-detail-pay (C1), input/label tái dùng đúng style admin-field (C19). */
+.thanhtoan-page { max-width: 720px; padding-top: var(--space-lg); padding-bottom: var(--space-xl); }
+.thanhtoan-page h2 { margin: var(--space-sm) 0 var(--space-md); color: var(--color-text); }
+.thanhtoan-back { display: inline-flex; align-items: center; gap: 6px; color: var(--color-text-muted); font-size: var(--text-sm); margin-bottom: var(--space-md); }
+
+.thanhtoan-error { background: var(--color-surface); border-left: 4px solid var(--color-danger); border-radius: 8px; padding: var(--space-md); }
+.thanhtoan-error p { color: var(--color-text); font-weight: 600; margin: 0 0 var(--space-sm); }
+.thanhtoan-retry { background: none; border: 1px solid var(--color-danger); color: var(--color-danger); border-radius: var(--radius-chip); padding: 6px 12px; font-size: var(--text-sm); }
+
+.thanhtoan-summary {
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card);
+  padding: var(--space-md) var(--space-lg); margin-bottom: var(--space-lg);
+}
+.thanhtoan-summary .row { display: flex; justify-content: space-between; font-size: var(--text-sm); color: var(--color-text-muted); padding: 4px 0; }
+.thanhtoan-summary .row b { color: var(--color-text); font-weight: 600; }
+.thanhtoan-summary .row.total { border-top: 1px solid var(--color-border); margin-top: var(--space-sm); padding-top: var(--space-sm); }
+.thanhtoan-summary .row.total b { color: var(--color-accent); font-size: var(--text-xl); }
+
+.phuongthuc-list { display: flex; flex-direction: column; gap: var(--space-sm); margin-bottom: var(--space-lg); }
+.phuongthuc-item { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: var(--space-md) var(--space-lg); }
+.phuongthuc-item.active { border: 2px solid var(--color-primary); padding: calc(var(--space-md) - 1px) calc(var(--space-lg) - 1px); }
+.phuongthuc-head { display: flex; align-items: center; gap: var(--space-sm); font-weight: 600; color: var(--color-text); cursor: pointer; min-height: 44px; }
+
+.thanhtoan-detail { background: var(--color-bg); border-radius: var(--radius-chip); padding: var(--space-md); margin-top: var(--space-md); }
+.thanhtoan-detail .row { display: flex; justify-content: space-between; font-size: var(--text-sm); color: var(--color-text-muted); padding: 4px 0; }
+.thanhtoan-detail .row b { color: var(--color-text); }
+.bank-card { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-chip); padding: var(--space-md); font-size: var(--text-sm); }
+.bank-name { font-weight: 700; color: var(--color-text); margin-bottom: 4px; }
+.qr-box { width: 88px; height: 88px; flex-shrink: 0; border: 1px dashed var(--color-border); border-radius: var(--radius-chip); display: flex; align-items: center; justify-content: center; font-size: var(--text-xs); color: var(--color-text-muted); text-align: center; background: var(--color-surface); }
+.bank-note { color: var(--color-accent); font-size: var(--text-xs); margin: var(--space-sm) 0 0; }
+.office-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-chip); padding: var(--space-md); margin-bottom: var(--space-sm); font-size: var(--text-sm); }
+.office-card:last-child { margin-bottom: 0; }
+.office-name { font-weight: 700; color: var(--color-text); margin-bottom: 4px; }
+.office-addr { color: var(--color-text-muted); margin-bottom: 4px; }
+.office-phone { color: var(--color-primary); }
+.radio-row { display: flex; gap: var(--space-lg); flex-wrap: wrap; font-size: var(--text-sm); margin: var(--space-sm) 0; }
+.radio-row label { display: flex; align-items: center; gap: 6px; font-weight: 400; }
+.card-logos { font-size: var(--text-xs); color: var(--color-text-muted); letter-spacing: .05em; }
+
+.thanhtoan-detail .field { margin-bottom: var(--space-sm); }
+.thanhtoan-detail .field label,
+.lienhe-form .field label { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--color-text); margin-bottom: 4px; }
+/* Thông báo lỗi tự thân dùng --color-text cho chữ đọc được, --color-danger chỉ tô
+   viền (DESIGN-SYSTEM.md §3 dòng chú thích; đúng quy ước .admin-field .err-msg đã
+   sửa từ dogfood vòng 4 — lệch phát hiện lại qua dogfood vòng 6, harness-user-picky). */
+.thanhtoan-detail .field .field-error-msg,
+.lienhe-form .field .field-error-msg { color: var(--color-text); font-size: var(--text-xs); display: none; }
+.thanhtoan-detail .field.field-error .field-error-msg,
+.lienhe-form .field.field-error .field-error-msg { display: block; }
+
+.lienhe-form { margin-bottom: var(--space-lg); }
+.lienhe-form h3 { font-size: var(--text-lg); color: var(--color-text); margin: 0 0 var(--space-md); }
+.lienhe-form .field { margin-bottom: var(--space-md); }
+.lienhe-form .field input {
+  font-family: inherit; font-size: var(--text-base); padding: 0 var(--space-md); border: 1px solid var(--color-border);
+  border-radius: var(--radius-chip); color: var(--color-text); background: var(--color-bg); height: 44px; width: 100%; box-sizing: border-box;
+}
+.lienhe-form .field.field-error input { border-color: var(--color-danger); }
+
+.thanhtoan-submit {
+  width: 100%; background: var(--color-accent); color: var(--color-on-accent); border: none;
+  border-radius: var(--radius-pill); padding: 14px 20px; font-size: var(--text-base); font-weight: 700;
+}
+.thanhtoan-submit:disabled { opacity: .5; cursor: not-allowed; }
+
+.xacnhan-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: var(--space-xl); text-align: center; }
+.xacnhan-madon { font-size: var(--text-2xl); font-weight: 700; color: var(--color-primary); }
+.xacnhan-tongtien { font-size: var(--text-xl); font-weight: 700; color: var(--color-accent); margin: var(--space-sm) 0 var(--space-md); }
+.xacnhan-card p { color: var(--color-text); }
+.xacnhan-card .thanhtoan-detail { text-align: left; }
+.xacnhan-card .thanhtoan-back { display: inline-flex; margin-top: var(--space-lg); }
+
+@media (max-width: 768px) {
+  .bank-card { flex-direction: column; align-items: flex-start; }
+}

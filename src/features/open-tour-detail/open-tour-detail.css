@@ -1,0 +1,1349 @@
+.open-tour-detail-page {
+  --open-tour-detail-edge: var(--space-lg);
+}
+
+/* Vòng 12 (AC-48) — khuôn "Không tìm thấy tour" (404), không nút Thử lại. */
+.open-tour-detail-notfound {
+  padding: 80px 0;
+  text-align: center;
+}
+.open-tour-detail-notfound p {
+  color: var(--color-text);
+  font-size: var(--text-lg);
+  margin: 0 0 var(--space-md);
+}
+.open-tour-detail-notfound-back {
+  display: inline-block;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* ── Banner ─────────────────────────────── */
+.open-tour-detail-banner {
+  position: relative;
+  aspect-ratio: 1920 / 480;
+  overflow: hidden;
+}
+
+.open-tour-detail-banner.is-empty {
+  background: var(--color-primary);
+}
+
+.open-tour-detail-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.open-tour-detail-body {
+  padding-bottom: 60px;
+}
+
+/* ── Card TẠO TOUR (C29 — overlay trên banner, vòng 7 AC-33) ─────────────── */
+.open-tour-detail-create {
+  position: relative;
+  z-index: 2;
+  margin-top: -243px;
+  /* Nền solid --color-primary NGAY DƯỚI lớp scrim (không chỉ scrim trong suốt) — card
+     này cao hơn hẳn phần banner nó đè lên (đặc biệt ở mobile, banner chỉ ~90px), phần
+     dư đè lên nền trang sáng phía dưới banner. Scrim trong suốt tại đó lộ ra thành dải
+     xám (rgba đen mờ trên nền sáng), không phải nền tối liền mạch như thiết kế đòi hỏi
+     (dogfood mobile 2026-08-28 chụp màn hình bắt được, xem STATE.md). Nền solid đảm bảo
+     toàn khối luôn tối đều bất kể phần nào đang đè lên ảnh hay đè lên nền trang. */
+  background-color: var(--color-primary);
+  background-image: linear-gradient(var(--color-scrim), var(--color-scrim));
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.open-tour-detail-create-head {
+  min-height: 60px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: var(--text-base);
+  text-transform: uppercase;
+  color: var(--color-on-primary);
+}
+
+.open-tour-detail-create-body {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+}
+
+.open-tour-detail-cell {
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  height: 100%;
+}
+
+/* Vòng 11 (AC-44) — bộ đếm 3 loại khách trong ô "SỐ HÀNH KHÁCH" (C11).
+   Desktop: 3 ô nằm ngang (nhãn nhỏ trên input) để thanh "TẠO TOUR" giữ 1 hàng,
+   căn cùng chiều cao với ĐIỂM THAM GIA / NGÀY THAM GIA. Mobile: xếp dọc. */
+.open-tour-detail-cell-khach {
+  justify-content: flex-end;
+}
+
+.open-tour-detail-khach {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.open-tour-detail-khach-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.open-tour-detail-khach-label {
+  font-size: var(--text-xs);
+  color: var(--color-on-primary);
+  white-space: nowrap;
+}
+
+.open-tour-detail-khach-input {
+  width: 88px;
+  flex-shrink: 0;
+}
+
+/* Vòng 12 (AC-47) — antd v6 để `.ant-input-number-actions` (nút +/-) `width: 0; opacity: 0`
+   và chỉ hiện khi hover input; mobile không có hover → không bấm được. Ép luôn hiện. */
+.open-tour-detail-khach-input .ant-input-number-actions {
+  width: 22px;
+  opacity: 1;
+}
+.open-tour-detail-khach-input .ant-input-number-action {
+  color: var(--color-text-muted);
+}
+
+/* Mobile — ô số khách chiếm trọn hàng, xếp dọc, nhãn trái + input phải. */
+@media (max-width: 599px) {
+  .open-tour-detail-cell-khach {
+    grid-column: 1 / -1;
+  }
+  .open-tour-detail-khach {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .open-tour-detail-khach-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 16px;
+  }
+  .open-tour-detail-khach-label {
+    font-size: var(--text-sm);
+    flex: 1;
+  }
+}
+
+.open-tour-detail-label {
+  font-weight: 400;
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  color: var(--color-on-primary);
+}
+
+.open-tour-detail-pickup {
+  min-height: 50px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--color-accent);
+  color: var(--color-on-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.open-tour-detail-pickup b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: 105px;
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: var(--text-base);
+  text-transform: uppercase;
+}
+
+.open-tour-detail-pickup .open-tour-detail-pickup-place {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  padding-left: 16px;
+  border-left: 1px solid var(--color-surface);
+  font-weight: 400;
+  font-size: var(--text-base);
+}
+
+.open-tour-detail-pickup .open-tour-detail-pickup-time {
+  margin-left: auto;
+  font-weight: 400;
+  font-size: var(--text-base);
+}
+
+.open-tour-detail-field {
+  min-height: 50px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--color-field-bg);
+  color: var(--color-text);
+  font-size: var(--text-base);
+  text-align: center;
+}
+
+.open-tour-detail-field-popover.ant-popover .ant-popover-container {
+  border-radius: 12px;
+  box-shadow: var(--shadow-popover);
+}
+
+.open-tour-detail-field-popover-diem.ant-popover .ant-popover-container {
+  padding: 14px;
+}
+
+.open-tour-detail-field-popover-ngay.ant-popover .ant-popover-container {
+  padding: 0;
+}
+
+.open-tour-detail-popover-diem,
+.open-tour-detail-popover-ngay {
+  width: 320px;
+  min-width: min(340px, calc(100vw - 32px)) !important;
+}
+
+.open-tour-detail-popover-diem.customize-options {
+  margin-top: 0;
+}
+
+
+.open-tour-detail-layout {
+  margin-top: 100px;
+  display: grid;
+  grid-template-columns: 970px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.open-tour-detail-top-row {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.open-tour-detail-sidebar {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.open-tour-detail-card {
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.open-tour-detail-card-head {
+  min-height: 52px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--color-border);
+  font-weight: 600;
+  font-size: var(--text-base);
+  text-transform: uppercase;
+}
+
+/* Cột trái — điểm dừng (C10 — timeline dọc, sửa lại vòng 7 AC-35) */
+.open-tour-detail-stops-body {
+  padding: 20px;
+  display: flex;
+}
+
+.open-tour-detail-stops-rail {
+  display: none;
+}
+
+.open-tour-detail-stops-list {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.open-tour-detail-stops-list::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 4px;
+  width: 2px;
+  background: var(--color-border);
+}
+
+.open-tour-detail-stops-list.is-empty::before {
+  content: none;
+}
+
+.open-tour-detail-stops-list li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+  font-size: var(--text-sm);
+  line-height: 20px;
+}
+
+.open-tour-detail-stops-list li::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.open-tour-detail-stops-list li.open-tour-detail-stop-item {
+  cursor: pointer;
+}
+
+.open-tour-detail-stop-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.open-tour-detail-stop-name:hover,
+.open-tour-detail-stop-name:focus-visible {
+  color: var(--color-primary);
+}
+
+/* Trigger AC-34 thật (tab "Lịch trình", khu vực chính) — cùng khuôn affordance với
+   .open-tour-detail-stop-name (C10, sidebar), khác điểm gắn */
+.open-tour-detail-day-title {
+  display: inline-block;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.open-tour-detail-day-title:hover,
+.open-tour-detail-day-title:focus-visible {
+  color: var(--color-primary);
+}
+
+/* Popup C30 (AC-34) — panel bên cạnh trên desktop, bottom sheet trên điện thoại */
+.open-tour-detail-stop-popover-root .ant-popover-container {
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+  padding: 0;
+  overflow: hidden;
+}
+
+.open-tour-detail-stop-popover {
+  width: 260px;
+  background: var(--color-surface);
+}
+
+.open-tour-detail-stop-popover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 955 / 400;
+  object-fit: cover;
+}
+
+.open-tour-detail-stop-popover-title {
+  padding: var(--space-md) var(--space-md) 4px;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.open-tour-detail-stop-popover-moc {
+  padding: 4px var(--space-md) var(--space-md);
+  display: flex;
+  gap: 8px;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.open-tour-detail-stop-popover-moc .time {
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  /* !important đè position/inset/transform phá luôn transitionend mà rc-motion (antd) chờ để
+     chuyển từ class "-appear-prepare" sang "-appear-active" (nơi antd tự set opacity: 1) — popup
+     kẹt vĩnh viễn ở opacity: 0 dù đã render đúng chỗ, đúng nội dung (xác nhận qua dogfood production
+     mobile 2026-08-29: DOM có đủ nhưng không ai NHÌN THẤY). Ép opacity/transform luôn hiển thị,
+     bỏ qua animation zoom mặc định — chấp nhận mất hiệu ứng zoom-in cho bottom sheet, đổi lấy việc
+     hiển thị được (harness luật #4 + DECISIONS.md 2026-08-29). */
+  .open-tour-detail-stop-popover-root-sheet.ant-popover {
+    position: fixed !important;
+    inset: auto 0 0 0 !important;
+    max-width: 100% !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .open-tour-detail-stop-popover-root-sheet .ant-popover-container {
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .open-tour-detail-stop-popover-root-sheet .open-tour-detail-stop-popover {
+    width: 100%;
+  }
+}
+
+.open-tour-detail-flag {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  object-fit: cover;
+  display: inline-block;
+  /* Vòng 11 (AC-43) — viền tách ảnh cờ khỏi chấm bullet timeline (tránh "2 chấm đỏ"). */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-chip);
+  background: var(--color-surface);
+}
+
+.open-tour-detail-stops-list li.is-skeleton {
+  height: 18px;
+  border-radius: 4px;
+  width: 80%;
+  min-width: 100px;
+  background: linear-gradient(90deg, var(--color-bg) 25%, var(--color-border) 37%, var(--color-bg) 63%);
+  background-size: 400% 100%;
+  animation: open-tour-detail-shimmer 1.4s ease infinite;
+}
+
+.open-tour-detail-stops-list li.is-skeleton:nth-child(2n) { width: 60%; }
+.open-tour-detail-stops-list li.is-skeleton:nth-child(3n) { width: 90%; }
+
+.open-tour-detail-stops-empty {
+  color: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .open-tour-detail-stops-list li.is-skeleton {
+    animation: none;
+  }
+}
+
+/* Cột giữa — poster */
+.open-tour-detail-poster {
+  width: 100%;
+  max-width: 575px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.open-tour-detail-poster.is-empty {
+  aspect-ratio: 575 / 602;
+  background: var(--color-poster-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.open-tour-detail-poster img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.open-tour-detail-poster-empty {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* Cột phải — chuyến đi của bạn (C13 — 320px đúng đặc tả, sửa lại vòng 7 AC-30) */
+.open-tour-detail-trip {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+}
+
+.open-tour-detail-trip-row {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.open-tour-detail-trip-row:last-child {
+  border-bottom: 0;
+}
+
+.open-tour-detail-trip .open-tour-detail-label {
+  color: var(--color-text-muted);
+}
+
+.open-tour-detail-label-action {
+  font-size: var(--text-sm);
+  text-transform: none;
+  color: var(--color-primary);
+}
+
+.open-tour-detail-label-action a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.open-tour-detail-trip-value {
+  font-weight: 400;
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+
+/* Vòng 13 — Authority: card "rối mắt" (mỗi hàng nhãn trên/giá trị dưới + viền
+   lặp lại 4 lần). Gộp 3 hàng dữ kiện thành nhãn trái/giá trị phải một dòng,
+   bỏ viền lặp giữa chúng — chỉ còn viền mở đầu (thừa từ hàng tuyến đường) và
+   viền kết thúc trước nút "Tuyến đường". */
+.open-tour-detail-trip-fact {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  text-align: left;
+  border-bottom: 0;
+}
+
+.open-tour-detail-trip-fact .open-tour-detail-label {
+  flex-shrink: 0;
+}
+
+.open-tour-detail-trip-fact .open-tour-detail-trip-value {
+  text-align: right;
+}
+
+.open-tour-detail-trip-fact:has(+ .open-tour-detail-trip-row.is-action) {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.open-tour-detail-trip-route {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+
+.open-tour-detail-trip-price {
+  font-weight: 400;
+  font-size: var(--text-2xl);
+  color: var(--color-text);
+}
+
+.open-tour-detail-trip-row.is-action {
+  color: var(--color-text-muted);
+  background: none;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  flex-direction: row;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  width: 100%;
+}
+
+.open-tour-detail-trip-row.is-action:hover {
+  background: var(--color-strip-bg);
+}
+
+.open-tour-detail-trip-row.is-submit {
+  padding: var(--space-md);
+}
+
+.open-tour-detail-trip-row:has(+ .is-submit) {
+  border-bottom: 0;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  background: var(--color-strip-bg);
+}
+
+.open-tour-detail-pay {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--color-accent);
+  color: var(--color-on-primary);
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.open-tour-detail-pay:hover {
+  opacity: .9;
+}
+
+/* ── Tabs ───────────────────────────────────────────────────────────────── */
+.open-tour-detail-tabs {
+  margin-top: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.open-tour-detail-tab {
+  flex: 1 1 180px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 11px 11px 0 0;
+  background: none;
+  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: var(--text-base);
+  text-transform: uppercase;
+}
+
+.open-tour-detail-tab.is-active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.open-tour-detail-panel {
+  margin-top: 20px;
+}
+
+/* ── Panel Lịch trình ───────────────────────────────────────────────────── */
+.open-tour-detail-itinerary {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.open-tour-detail-day {
+  border: 1px solid var(--color-divider);
+  border-radius: 10px;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.open-tour-detail-day-photo {
+  margin: 10px;
+  aspect-ratio: 955 / 400;
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.open-tour-detail-day-photo.is-empty {
+  background: var(--color-strip-bg);
+}
+
+.open-tour-detail-day-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.open-tour-detail-strip {
+  min-height: 38px;
+  padding: 0 20px;
+  background: var(--color-strip-bg);
+  display: flex;
+  align-items: center;
+  font-weight: 400;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.open-tour-detail-day .open-tour-detail-strip {
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+.open-tour-detail-day-body {
+  padding: 20px 10px;
+}
+
+.open-tour-detail-text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.open-tour-detail-text h3 {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--text-base);
+  line-height: 22px;
+}
+
+.open-tour-detail-text p {
+  margin: 0;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 20px;
+  text-wrap: pretty;
+}
+
+.open-tour-detail-day .open-tour-detail-text p,
+.open-tour-detail-price-body .open-tour-detail-text p {
+  font-size: 14px;
+}
+
+.open-tour-detail-timeline {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.open-tour-detail-timeline-item {
+  display: flex;
+  gap: var(--space-md);
+  padding-top: 12px;
+  border-top: 1px solid var(--color-divider);
+}
+
+.open-tour-detail-timeline-item:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.open-tour-detail-timeline-item .time {
+  flex: 0 0 56px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.open-tour-detail-timeline-item .activity {
+  flex: 1;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.open-tour-detail-timeline-item .note {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.open-tour-detail-state {
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: 10px;
+  padding: 40px var(--space-md);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.open-tour-detail-state.is-error .msg {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.open-tour-detail-state .retry {
+  margin-top: var(--space-md);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 10px 20px;
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.open-tour-detail-day.is-skeleton .open-tour-detail-day-photo,
+.open-tour-detail-day.is-skeleton .open-tour-detail-strip,
+.open-tour-detail-day.is-skeleton .open-tour-detail-text h3::after,
+.open-tour-detail-banner.is-skeleton,
+.open-tour-detail-poster.is-skeleton,
+.open-tour-detail-stops-list li.is-skeleton,
+.open-tour-detail-skeleton-text {
+  background: linear-gradient(90deg, var(--color-bg) 25%, var(--color-border) 37%, var(--color-bg) 63%);
+  background-size: 400% 100%;
+  animation: open-tour-detail-shimmer 1.4s ease infinite;
+}
+
+.open-tour-detail-stops-list li.is-skeleton {
+  height: 18px;
+  width: 75%;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  list-style: none;
+}
+
+.open-tour-detail-poster.is-skeleton {
+  aspect-ratio: 575 / 602;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-card-border);
+}
+
+.open-tour-detail-banner.is-skeleton {
+  height: 260px;
+  width: 100%;
+}
+
+.open-tour-detail-skeleton-text {
+  display: inline-block;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.open-tour-detail-day.is-skeleton .open-tour-detail-text h3 {
+  height: 18px;
+}
+
+.open-tour-detail-day.is-skeleton .open-tour-detail-text h3::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 55%;
+  border-radius: 4px;
+}
+
+@keyframes open-tour-detail-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .open-tour-detail-day.is-skeleton .open-tour-detail-day-photo,
+  .open-tour-detail-day.is-skeleton .open-tour-detail-strip,
+  .open-tour-detail-day.is-skeleton .open-tour-detail-text h3::after {
+    animation: none;
+  }
+}
+
+/* ── Panel Điểm tham quan ───────────────────────────────────────────────── */
+.open-tour-detail-attraction-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 12px;
+}
+
+.open-tour-detail-attraction-card {
+  border: 1px solid var(--color-border-soft);
+  border-radius: 6px;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.open-tour-detail-attraction-photo {
+  margin: 10px 10px 0;
+  aspect-ratio: 295 / 195;
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.open-tour-detail-attraction-photo.is-empty {
+  background: var(--color-strip-bg);
+}
+
+.open-tour-detail-attraction-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.open-tour-detail-attraction-body {
+  padding: 14px 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.open-tour-detail-attraction-body h3 {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--text-base);
+}
+
+.open-tour-detail-attraction-desc {
+  margin: 0;
+  font-weight: 400;
+  font-size: var(--text-sm);
+  line-height: 18px;
+}
+
+.open-tour-detail-attraction-info {
+  margin: 0;
+  font-weight: 400;
+  font-size: var(--text-xs);
+  line-height: 18px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.open-tour-detail-attraction-price {
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: var(--text-base);
+}
+
+.open-tour-detail-attraction-card.is-skeleton .open-tour-detail-attraction-photo,
+.open-tour-detail-attraction-card.is-skeleton h3::after,
+.open-tour-detail-attraction-card.is-skeleton .open-tour-detail-attraction-desc::after,
+.open-tour-detail-attraction-card.is-skeleton .open-tour-detail-attraction-price::after {
+  background: linear-gradient(90deg, var(--color-bg) 25%, var(--color-border) 37%, var(--color-bg) 63%);
+  background-size: 400% 100%;
+  animation: open-tour-detail-shimmer 1.4s ease infinite;
+}
+
+.open-tour-detail-attraction-card.is-skeleton h3,
+.open-tour-detail-attraction-card.is-skeleton .open-tour-detail-attraction-desc,
+.open-tour-detail-attraction-card.is-skeleton .open-tour-detail-attraction-price {
+  height: 16px;
+}
+
+.open-tour-detail-attraction-card.is-skeleton h3::after,
+.open-tour-detail-attraction-card.is-skeleton .open-tour-detail-attraction-desc::after,
+.open-tour-detail-attraction-card.is-skeleton .open-tour-detail-attraction-price::after {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+
+.open-tour-detail-attraction-card.is-skeleton h3::after { width: 70%; }
+.open-tour-detail-attraction-card.is-skeleton .open-tour-detail-attraction-desc::after { width: 100%; }
+.open-tour-detail-attraction-card.is-skeleton .open-tour-detail-attraction-price::after { width: 35%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .open-tour-detail-attraction-card.is-skeleton .open-tour-detail-attraction-photo,
+  .open-tour-detail-attraction-card.is-skeleton h3::after,
+  .open-tour-detail-attraction-card.is-skeleton .open-tour-detail-attraction-desc::after,
+  .open-tour-detail-attraction-card.is-skeleton .open-tour-detail-attraction-price::after {
+    animation: none;
+  }
+}
+
+/* ── Panel Bảng giá ─────────────────────────────────────────────────────── */
+.open-tour-detail-price {
+  border: 1px solid var(--color-border-soft);
+  border-radius: 10px;
+  background: var(--color-surface);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.open-tour-detail-price-section {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.open-tour-detail-price-section .open-tour-detail-strip {
+  background: var(--color-strip-bg);
+  font-size: var(--text-sm);
+}
+
+.open-tour-detail-price-body {
+  padding: 20px;
+}
+
+.open-tour-detail-price-section.is-skeleton .open-tour-detail-strip,
+.open-tour-detail-price-section.is-skeleton .open-tour-detail-text h3::after,
+.open-tour-detail-price-section.is-skeleton .open-tour-detail-text p::after {
+  background: linear-gradient(90deg, var(--color-bg) 25%, var(--color-border) 37%, var(--color-bg) 63%);
+  background-size: 400% 100%;
+  animation: open-tour-detail-shimmer 1.4s ease infinite;
+}
+
+.open-tour-detail-price-section.is-skeleton .open-tour-detail-text h3,
+.open-tour-detail-price-section.is-skeleton .open-tour-detail-text p {
+  height: 14px;
+}
+
+.open-tour-detail-price-section.is-skeleton .open-tour-detail-text h3::after,
+.open-tour-detail-price-section.is-skeleton .open-tour-detail-text p::after {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+
+.open-tour-detail-price-section.is-skeleton .open-tour-detail-text h3::after { width: 60%; }
+.open-tour-detail-price-section.is-skeleton .open-tour-detail-text p:nth-child(2)::after { width: 100%; }
+.open-tour-detail-price-section.is-skeleton .open-tour-detail-text p:nth-child(3)::after { width: 75%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .open-tour-detail-price-section.is-skeleton .open-tour-detail-strip,
+  .open-tour-detail-price-section.is-skeleton .open-tour-detail-text h3::after,
+  .open-tour-detail-price-section.is-skeleton .open-tour-detail-text p::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 1367px) {
+  .open-tour-detail-layout {
+    grid-template-columns: minmax(0, 1fr) 380px;
+  }
+}
+
+@media (max-width: 1159px) {
+  .open-tour-detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 40px;
+  }
+
+  .open-tour-detail-pickup b,
+  .open-tour-detail-popover-diem .customize-point-weekday {
+    width: 80px;
+  }
+
+  .open-tour-detail-sidebar {
+    position: static;
+  }
+
+  .open-tour-detail-create {
+    margin-top: -92px;
+  }
+
+  .open-tour-detail-cell {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .open-tour-detail-cell:first-child {
+    padding-left: 20px;
+  }
+
+  .open-tour-detail-cell:last-child {
+    padding-right: 20px;
+  }
+
+  .open-tour-detail-top-row {
+    grid-template-columns: 290px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 899px) {
+  .open-tour-detail-top-row {
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .open-tour-detail-create-head {
+    min-height: 48px;
+  }
+
+  .open-tour-detail-card-head {
+    min-height: 45px;
+  }
+
+  .open-tour-detail-stops-rail {
+    width: 10px;
+    border-radius: 10px;
+  }
+
+  .open-tour-detail-stops-body {
+    gap: 10px;
+    padding:10px;
+  }
+
+  .open-tour-detail-create-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .open-tour-detail-cell:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .open-tour-detail-cell {
+    padding: 12px 20px 12px;
+    gap: 8px;
+  }
+
+  .open-tour-detail-cell:nth-child(2) {
+    padding-right: 5px;
+  }
+
+  .open-tour-detail-cell:nth-child(3) {
+    padding-left: 5px;
+  }
+
+  .open-tour-detail-pickup,
+  .open-tour-detail-field {
+    min-height: 40px;
+  }
+
+  .open-tour-detail-create {
+    margin-top: -110px;
+  }
+
+  .open-tour-detail-attraction-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 759px) {
+  .open-tour-detail-cell {
+    padding: 14px 16px 16px;
+  }
+
+  /* Nhường chỗ cho tên thành phố dài trong chip điểm tham gia */
+  .open-tour-detail-pickup {
+    padding: 0 12px;
+  }
+
+  .open-tour-detail-pickup b,
+  .open-tour-detail-popover-diem .customize-point-weekday {
+    width: 92px;
+  }
+
+  .open-tour-detail-pickup .open-tour-detail-pickup-place {
+    padding-left: 12px;
+  }
+
+  .open-tour-detail-tabs {
+    margin-top: 28px;
+  }
+
+  .open-tour-detail-stops-body {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .open-tour-detail-day-body,
+  .open-tour-detail-price-body {
+    padding: 16px 10px;
+  }
+
+  .open-tour-detail-trip-row,
+  .open-tour-detail-trip-row.is-submit {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .open-tour-detail-top-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .open-tour-detail-create-head {
+    padding: 10px;
+  }
+
+  .open-tour-detail-create-head,
+  .open-tour-detail-create-body .open-tour-detail-label {
+    font-size: 14px;
+  }
+
+  .open-tour-detail-cell,
+  .open-tour-detail-cell:first-child,
+  .open-tour-detail-cell:last-child,
+  .open-tour-detail-cell:nth-child(2),
+  .open-tour-detail-cell:nth-child(3) {
+    padding: 10px;
+  }
+
+  .open-tour-detail-pickup,
+  .open-tour-detail-field {
+    padding: 0 10px;
+  }
+
+  .open-tour-detail-pickup b,
+  .open-tour-detail-pickup .open-tour-detail-pickup-place,
+  .open-tour-detail-pickup .open-tour-detail-pickup-time,
+  .open-tour-detail-field {
+    font-size: 12px;
+  }
+
+  .open-tour-detail-card-head,
+  .open-tour-detail-tab,
+  .open-tour-detail-label,
+  .open-tour-detail-text h3,
+  .open-tour-detail-attraction-body h3,
+  .open-tour-detail-attraction-price {
+    font-size: 14px;
+  }
+
+  .open-tour-detail-tab {
+    /* Vòng 12 (AC-52d) — vùng chạm ≥ 44px trên mobile (WCAG 2.5.5). */
+    min-height: 44px;
+    gap: 6px;
+  }
+
+  .open-tour-detail-tab svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .open-tour-detail-stops-list li,
+  .open-tour-detail-day .open-tour-detail-strip,
+  .open-tour-detail-day .open-tour-detail-text p,
+  .open-tour-detail-price-body .open-tour-detail-text p,
+  .open-tour-detail-attraction-desc,
+  .open-tour-detail-price-section .open-tour-detail-strip,
+  .open-tour-detail-trip-value,
+  .open-tour-detail-trip-route {
+    font-size: 12px;
+  }
+
+  /* Padding: 20px → 10px */
+  .open-tour-detail-card-head {
+    padding: 0 10px;
+  }
+
+  .open-tour-detail-stops-body {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .open-tour-detail-day-body,
+  .open-tour-detail-price-body {
+    padding: 10px;
+  }
+
+  .open-tour-detail-day .open-tour-detail-strip,
+  .open-tour-detail-price-section .open-tour-detail-strip {
+    padding: 0 10px;
+  }
+
+  .open-tour-detail-trip-row,
+  .open-tour-detail-trip-row:first-child,
+  .open-tour-detail-trip-fact,
+  .open-tour-detail-trip-row.is-submit {
+    padding: 10px;
+  }
+
+  .open-tour-detail-attraction-body {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 599px) {
+
+  .open-tour-detail-create {
+    margin-top: -70px;
+  }
+
+  .open-tour-detail-create-body {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .open-tour-detail-cell:nth-child(2) {
+    padding-right: 5px;
+  }
+
+  .open-tour-detail-cell:nth-child(3) {
+    padding-left: 5px;
+  }
+
+  .open-tour-detail-cell:last-child {
+    min-width: 130px;
+  }
+
+  .open-tour-detail-create-body .open-tour-detail-label {
+    font-size: 13px;
+  }
+
+  .open-tour-detail-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .open-tour-detail-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .open-tour-detail-tab {
+    flex: 1 1 0;
+    padding: 0 4px;
+    font-size: 12px;
+  }
+
+  .open-tour-detail-tab svg {
+    display: none;
+  }
+
+  .open-tour-detail-itinerary {
+    gap: 10px;
+  }
+
+  .open-tour-detail-attraction-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .open-tour-detail-trip-price {
+    font-size: var(--text-xl);
+  }
+
+  .open-tour-detail-stops-body,
+  .open-tour-detail-day-body,
+  .open-tour-detail-price-body,
+  .open-tour-detail-attraction-body,
+  .open-tour-detail-trip-row,
+  .open-tour-detail-trip-row:first-child,
+  .open-tour-detail-trip-fact,
+  .open-tour-detail-trip-row.is-submit {
+    padding: 7px;
+  }
+
+  .open-tour-detail-day .open-tour-detail-strip,
+  .open-tour-detail-price-section .open-tour-detail-strip {
+    padding: 0 7px;
+  }
+
+  .open-tour-detail-day-photo {
+    margin: 7px;
+  }
+
+  .open-tour-detail-attraction-photo {
+    margin: 7px 7px 0;
+  }
+
+  .open-tour-detail-price {
+    padding: 7px;
+    gap: 7px;
+  }
+}

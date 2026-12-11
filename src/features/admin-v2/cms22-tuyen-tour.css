@@ -1,0 +1,42 @@
+/* Vòng 22 (AC-96..AC-102) — phần riêng của Chặng · Tuyến & Nốt · Tour. Chỉ token gói otm; màu tuyến (--route-color) là dữ liệu. */
+
+/* --- Chặng: ô "Bảng giá / Giá NL" — tên bảng giá trên, giá đơn cách dưới --- */
+.cms-app .cms-gia-ten { color: var(--otm-color-text-muted); }
+.cms-app .cms-gia-nl { display: inline-block; color: var(--otm-color-text-strong); }
+
+/* --- Tuyến: cột chấm màu (không tên) --- */
+.cms-app .cms-col-cham { width: 40px; padding-right: 0; }
+.cms-app .cms-col-cham .cms-dot { margin: 0; }
+.cms-app .cms-tuyen-so { text-align: right; }
+
+/* --- Tour: cột ảnh bìa (không tên) --- */
+.cms-app .cms-col-anh { width: 96px; }
+.cms-app .cms-col-anh .cms-thumb { width: 64px; height: 40px; }
+
+/* --- Trang chi tiết: dải cuộn nhiều thẻ, ảnh bìa tour rộng hết khung --- */
+.cms-app .cms-cover-rong { display: block; width: 100%; max-width: 100%; height: 192px; object-fit: cover; border-radius: var(--otm-radius-lg); margin-bottom: var(--otm-space-lg); }
+.cms-app .cms-gio-chips { display: flex; gap: var(--otm-space-sm); flex-wrap: wrap; }
+.cms-app .cms-card > .cms-price-grid { margin-bottom: 0; }
+
+/* --- Wizard Tour: thanh bước dạng tab (pill), thẻ nội dung, chân trang Tiếp trái · Lưu phải --- */
+.cms-app .cms-steps { gap: var(--otm-space-sm); margin-bottom: var(--otm-space-lg); padding-bottom: 0; }
+.cms-app .cms-steps button { min-height: var(--otm-size-button-height); height: var(--otm-size-button-height); padding: 0 var(--otm-space-md); font-weight: 500; box-sizing: border-box; }
+.cms-app .cms-steps button .n { border-color: transparent; background: var(--otm-color-fill-subtle); color: var(--otm-color-text-muted); }
+.cms-app .cms-steps button[aria-current="step"] .n { background: transparent; border-color: currentColor; color: inherit; }
+.cms-app .cms-steps button.err .n { background: transparent; }
+.cms-app .cms-wiz-foot { justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.cms-app .cms-wiz-foot .cms-wiz-trai { display: flex; gap: var(--otm-space-sm); flex-wrap: wrap; }
+.cms-app .cms-wiz-foot .cms-wiz-trai button { background: var(--otm-color-fill-subtle); color: var(--otm-color-text-strong); }
+.cms-app .cms-wiz-card > .cms-card-title { padding-bottom: var(--otm-space-md); border-bottom: 1px solid var(--otm-color-border-subtle); margin-bottom: var(--otm-space-lg); }
+.cms-app .cms-wiz-anh { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--otm-space-lg); }
+.cms-app .cms-wiz-anh > * { min-width: 0; }
+@media (max-width: 900px) { .cms-app .cms-wiz-anh { grid-template-columns: 1fr; } }
+.cms-app .cms-wiz-anh .cms-up-grid { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 600px) {
+  .cms-app .cms-wiz-foot .cms-wiz-trai { flex: 1 1 auto; }
+  .cms-app .cms-wiz-foot .cms-wiz-trai button { flex: 1 1 0; }
+}
+
+/* Dogfood pha I vòng 22 (meta): lưới 4 cột .cms-tong (vòng 16) đặt trong cột phải ≤360px của .cms-detail-cols
+   (chi tiết Tuyến) làm số tiền chồng chữ — ép 2 cột khi nằm trong cột hẹp đó. */
+.cms-detail-cols .cms-tong { grid-template-columns: 1fr 1fr; gap: var(--otm-space-md) var(--otm-space-lg); padding: var(--otm-space-lg); }

@@ -1,0 +1,195 @@
+@theme {
+  /* ── Hệ Tuyến (vòng 9) — 46 token semantic của DESIGN-SYSTEM.md §2, bake thẳng
+     từ khối light của tokens-hetuyen.css (bản Authority duyệt trên nhánh
+     design/he-tuyen, commit 3c0b565). Light-only, không dark. ──────────────── */
+  --color-bg: #F6F6F9;
+  --color-surface: #FFFFFF;
+  --color-text: #22222C;
+  --color-text-muted: #65657A;
+  --color-primary: #4558B6;
+  --color-primary-dark: #34428A;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #C42F2F;
+  --color-on-accent: #FFFFFF;
+  --color-border: #DCDCE4;
+  --color-danger: #8E1B14;
+  --color-scrim: rgba(16,16,24,.62);
+  --color-success: #1E7A45;
+
+  --color-route-do: #DA251D;
+  --color-route-vang: #B98A00;
+  --color-route-hong: #E0304A;
+  --color-route-xanh-bien: #4A63D8;
+  --color-route-tim: #8B3FE8;
+  --color-route-cam: #C25400;
+  --color-route-xanh-la: #4F7A00;
+  --color-route-bac: #6E6E80;
+  --color-route-nau: #762121;
+  /* Vòng 26 — khối bản đồ Hop-on (mã màu file mẫu, DESIGN-SYSTEM.md §2.1, gói hetuyen) */
+  --color-map-sea: #E3EBF5;
+  --color-map-land: #FAFAF7;
+  --color-map-land-stroke: #C9D5E4;
+  --color-map-lake: #D3E0EF;
+  --color-map-ink: #1B2A4A;
+  --color-map-muted: #5A6A84;
+  --color-map-panel: #FFFFFF;
+  --color-map-rule: #DCE4EF;
+  --color-map-hover: #F1F5FA;
+  --color-map-region: #B9C5D6;
+  --color-map-cam: #EF8A1F;
+  --color-map-do: #E3342F;
+  --color-map-xanh: #3FAE49;
+  --color-map-bus: #F2C230;
+  --color-map-bus-edge: #3A3220;
+  --color-map-icon: #3D6FE0;
+
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: "Be Vietnam Pro", system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 26px;
+  --text-2xl: 34px;
+  --text-display: 58px;
+
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --radius-pill: 999px;
+  --radius-card: 12px;
+  --radius-chip: 6px;
+  --shadow-card: 0 1px 2px rgba(24,24,40,.06), 0 4px 10px -6px rgba(24,24,40,.14);
+
+  /* Vòng 12 (AC-51b) — 5 token spec-only của DESIGN-SYSTEM.md §2, trước đây chỉ sống
+     ở tài liệu + prototype (drift từ trước vòng 9, DECISIONS.md 2026-09-01). Bake vào
+     đây với đúng giá trị hợp đồng — không đổi hình thức nhìn thấy, xoá drift. */
+  --color-banner-tag-bg: #C42F2F;
+  --color-banner-note-text: #22222C;
+  --color-dot-off: rgba(255,255,255,.4);
+  --shadow-hero-text: 0 2px 8px rgba(16,16,24,.45);
+  --route-color: #DCDCE4;
+
+  /* ── Tầng token hiện thực riêng của trang (ngoài hợp đồng §2) — lấy nguyên từ
+     khối light của tokens-hetuyen.css. ──────────────────────────────────────── */
+
+  /* Open Tour */
+  --color-header-bg: #FFFFFF;
+  --color-header-border: #DCDCE4;
+  --color-header-text: #22222C;
+  --color-control-border: #8A8A9E;
+
+  /* Nút hành động */
+  --color-login: #4558B6;
+  --color-book: #C42F2F;
+  --color-facebook: #1877F2;
+
+  /* Dải menu tour 2 tầng */
+  --color-menu-bg: #34428A;
+  --color-menu-cell: #4558B6;
+  --color-menu-accent: #E7EAF8;
+  --color-menu-row2: rgba(255,255,255,.10);
+  --color-menu-divider: rgba(255,255,255,.35);
+
+  /* Card, lưới, footer */
+  --color-card-border: #DCDCE4;
+  --color-footer-bg: #EFEFF4;
+  --color-footer-bar-bg: #E4E4EC;
+  --color-overlay-dark: rgba(16,16,24,.62);
+  --color-hero-scrim: rgba(16,16,24,.62);
+  --color-social-border: #8A8A9E;
+  --color-image-placeholder: #E4E4EC;
+  --color-dest-cta-bg: rgba(255, 255, 255, .42);
+  --color-dest-cta-hover-bg: rgba(255, 255, 255, .92);
+
+  --color-cta-bg: #4558B6;
+  --color-cta-border: #E7EAF8;
+
+  --text-menu: 12px;
+
+  --width-header: 1728px;
+  --width-menu: 1548px;
+  --width-content: 1440px;
+  --height-header: 60px;
+  --height-control: 40px;
+
+  --z-tour-menu: 900;
+
+  /* ── Trang Đặt Tour ───────────────────────────────────────────────────── */
+  --color-divider: #DCDCE4;
+  --color-border-soft: #DCDCE4;
+  --color-field-bg: #EFEFF4;
+  --color-strip-bg: #EFEFF4;
+  --color-poster-bg: #FBEAEA;
+  --shadow-float: 0 2px 6px rgba(24,24,40,.08), 0 18px 40px -22px rgba(24,24,40,.34);
+
+  /* ── Trang Customize Tour ─────────────────────────────────────────────── */
+  --color-option-bg: #EFEFF4;
+  --color-border-faint: #DCDCE4;
+  --color-chip-highlight: #E7EAF8;
+  --color-dot-idle: #8A8A9E;
+  --color-text-soft: #4A4A58;
+  --color-text-faint: #65657A;
+  --color-text-outside: #8A8A9E;
+  --color-date-active: #4558B6;
+  --color-date-selected: #34428A;
+  --color-swap-orange: #7A5200;
+  --color-swap-green: #1E7A45;
+  --shadow-popover: 0 2px 6px rgba(24,24,40,.08), 0 18px 40px -22px rgba(24,24,40,.34);
+  --z-popover: 20;
+
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-size: var(--text-base);
+    line-height: 1.5;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+}
+
+/* ── Container dùng chung cho các trang ───────────────────────────────── */
+@utility container {
+  width: 100%;
+  max-width: var(--width-content, 1440px);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-lg, 24px);
+  padding-right: var(--space-lg, 24px);
+
+  @media (min-width: 769px) and (max-width: 1440px) {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+
+  @media (max-width: 768px) {
+    padding-left: var(--space-md, 16px);
+    padding-right: var(--space-md, 16px);
+  }
+}
+
+@layer components {
+  .container-sm { max-width: 960px; }
+  .container-md { max-width: 1200px; }
+  .container-lg { max-width: var(--width-content, 1440px); }
+  .container-xl { max-width: var(--width-header, 1728px); }
+  .container-fluid { max-width: 100%; }
+
+  /* Bỏ padding lề trên mobile */
+  @media (max-width: 768px) {
+    .container-sm,
+    .container-md,
+    .container-lg,
+    .container-xl {
+      padding-left: var(--space-md, 16px);
+      padding-right: var(--space-md, 16px);
+    }
+  }
+}
